@@ -42,26 +42,17 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-sm' : 'bg-background/0 border-transparent'}`}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <MobileNav />
-          <Link href="/" className="hidden sm:block">
-            <Logo />
-          </Link>
-          <nav className="hidden items-center gap-4 text-sm font-medium lg:flex">
-            {categories.slice(0, 4).map((category) => (
-              <Link
-                key={category.id}
-                href={`/categorias/${category.id}`}
-                className="text-foreground/80 transition-colors hover:text-foreground"
-              >
-                {category.nome}
-              </Link>
-            ))}
-          </nav>
+          <div className="hidden sm:block">
+            <Link href="/">
+                <Logo />
+            </Link>
+          </div>
         </div>
 
-        <div className="absolute left-1/2 -translate-x-1/2 sm:hidden">
-          <Link href="/">
+        <div className="absolute left-1/2 -translate-x-1/2">
+          <Link href="/" className="sm:hidden">
             <Logo />
           </Link>
         </div>
@@ -90,7 +81,7 @@ function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="lg:hidden rounded-full">
+        <Button variant="outline" size="icon" className="sm:hidden rounded-full">
           <Menu className="h-5 w-5" />
           <span className="sr-only">Abrir menu</span>
         </Button>

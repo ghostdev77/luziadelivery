@@ -22,7 +22,7 @@ export function ProductSection({ title, products, href, cardSize = 'default', la
 
   const isSmall = cardSize === 'small';
 
-  const cardWrapperClass = isSmall ? "w-36" : "w-48 md:w-56";
+  const cardWrapperClass = isSmall ? "w-36" : "w-[170px] sm:w-48";
   
   if (layout === 'grid') {
     return (

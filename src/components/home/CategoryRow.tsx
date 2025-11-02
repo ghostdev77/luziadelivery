@@ -36,8 +36,8 @@ export function CategoryRow({ categories }: CategoryRowProps) {
         <div key={c.id} className="snap-center shrink-0">
           <CategoryCard
             category={c}
-            className="w-28 h-28 md:w-32 md:h-32"
-            labelClassName="text-xs md:text-sm"
+            className="w-24 h-24 md:w-32 md:h-32"
+            labelClassName="text-xs"
           />
         </div>
       ))}
