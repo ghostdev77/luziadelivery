@@ -11,12 +11,12 @@ export default function Home() {
     .sort((a, b) => (b.vezesVendido ?? 0) - (a.vezesVendido ?? 0))
     .slice(0, 8);
   
-  const bebidas = products.filter(p => p.categoria === 'bebidas').slice(0, 6);
-  const laticinios = products.filter(p => p.categoria === 'laticinios').slice(0, 6);
-  const limpeza = products.filter(p => p.categoria === 'limpeza').slice(0, 6);
-  const padaria = products.filter(p => p.categoria === 'padaria').slice(0, 6);
-  const hortifruti = products.filter(p => p.categoria === 'hortifruti').slice(0, 6);
-  const doces = products.filter(p => p.categoria === 'doces').slice(0, 6);
+  const bebidas = products.filter(p => p.categoria === 'bebidas').slice(0, 10);
+  const laticinios = products.filter(p => p.categoria === 'laticinios').slice(0, 10);
+  const limpeza = products.filter(p => p.categoria === 'limpeza').slice(0, 10);
+  const padaria = products.filter(p => p.categoria === 'padaria').slice(0, 10);
+  const hortifruti = products.filter(p => p.categoria === 'hortifruti').slice(0, 10);
+  const doces = products.filter(p => p.categoria === 'doces').slice(0, 10);
 
 
   return (
@@ -30,7 +30,7 @@ export default function Home() {
       />
       <PromoRow products={bestSellers} />
       <ProductSection title="1️⃣ Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" />
-      <ProductSection title="2️⃣ Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
+      <ProductSection title="2️⃣ Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
       <ProductSection title="3️⃣ Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
       <ProductSection title="4️⃣ Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
       <ProductSection title="5️⃣ Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
