@@ -2,13 +2,13 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { products, categories } from '@/lib/mock-data';
 import { formatPrice } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Star, Package, Tag, CheckCircle, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { AddToCart } from './_components/add-to-cart';
 import { RecommendedProducts } from '@/components/products/RecommendedProducts';
+import { ProductVariantSelector } from './_components/variant-selector';
 
 interface ProductPageProps {
   params: {
@@ -29,8 +29,13 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   const category = categories.find((c) => c.id === product.categoria);
   const discount = product.emPromocao && product.precoAntigo
-    ? Math.round(((product.precoAntigo - product.preco) / product.precoAntigo) * 100)
+    ? Math.round(((product.precoAntigo - product.preco) / product.preco) * 100)
     : 0;
+
+  const productVariants = product.variantGroupId 
+    ? products.filter(p => p.variantGroupId === product.variantGroupId) 
+    : [product];
+
 
   return (
     <div className="container mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
@@ -53,7 +58,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             alt={product.nome}
             width={800}
             height={800}
-            className="w-full rounded-3xl border object-cover shadow-soft"
+            className="aspect-square w-full rounded-3xl border-2 border-gray-100 bg-white object-contain p-4 shadow-soft transition-shadow duration-300 hover:shadow-xl"
             priority
             data-ai-hint="product image"
           />
@@ -86,6 +91,10 @@ export default function ProductPage({ params }: ProductPageProps) {
           
           <Separator className="my-6"/>
 
+          {productVariants.length > 1 && (
+            <ProductVariantSelector variants={productVariants} currentProductId={product.id} />
+          )}
+
           <div className="space-y-3 text-sm text-muted-foreground">
             {product.estoque > 0 ? (
                 <div className="flex items-center gap-2 font-semibold text-green-600">
@@ -109,9 +118,9 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
           
-          <div className="mt-8 flex-grow"></div>
-
-          <AddToCart product={product} />
+          <div className="mt-auto">
+            <AddToCart product={product} />
+          </div>
 
         </div>
       </div>

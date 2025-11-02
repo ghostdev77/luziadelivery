@@ -20,6 +20,8 @@ export interface Product {
   vezesVendido?: number;
   criadoEm?: Date;
   atualizadoEm?: Date;
+  variantGroupId?: string;
+  variantName?: string;
 }
 
 export interface Category {

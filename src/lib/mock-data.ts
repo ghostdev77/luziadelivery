@@ -26,7 +26,8 @@ export const products: Product[] = [
     destaque: true,
     ordem: 1,
     tags: ["arroz", "grãos", "básico", "tipo1", "tio joão"],
-    vezesVendido: 150
+    vezesVendido: 150,
+    variantGroupId: "arroz-tio-joao"
   },
   {
     id: "prod_002",
@@ -110,7 +111,55 @@ export const products: Product[] = [
     destaque: true,
     ordem: 5,
     tags: ["refrigerante", "coca-cola", "bebidas", "coke"],
-    vezesVendido: 300
+    vezesVendido: 300,
+    variantGroupId: "coca-cola",
+    variantName: "2L"
+  },
+  {
+    id: "prod_005_1L",
+    nome: "Refrigerante Coca-Cola 1L",
+    descricao: "O sabor inconfundível da Coca-Cola para compartilhar com amigos e família.",
+    categoria: "bebidas",
+    preco: 6.99,
+    precoAntigo: null,
+    emPromocao: false,
+    imagemURL: getImageUrl("prod_005"),
+    imagemThumb: getImageUrl("prod_005"),
+    estoque: 40,
+    estoqueMinimo: 10,
+    unidade: "garrafa",
+    peso: "1L",
+    marca: "Coca-Cola",
+    ativo: true,
+    destaque: false,
+    ordem: 5,
+    tags: ["refrigerante", "coca-cola", "bebidas", "coke"],
+    vezesVendido: 150,
+    variantGroupId: "coca-cola",
+    variantName: "1L"
+  },
+  {
+    id: "prod_005_600ml",
+    nome: "Refrigerante Coca-Cola 600ml",
+    descricao: "O sabor inconfundível da Coca-Cola para compartilhar com amigos e família.",
+    categoria: "bebidas",
+    preco: 4.50,
+    precoAntigo: null,
+    emPromocao: false,
+    imagemURL: getImageUrl("prod_005"),
+    imagemThumb: getImageUrl("prod_005"),
+    estoque: 80,
+    estoqueMinimo: 20,
+    unidade: "garrafa",
+    peso: "600ml",
+    marca: "Coca-Cola",
+    ativo: true,
+    destaque: false,
+    ordem: 5,
+    tags: ["refrigerante", "coca-cola", "bebidas", "coke"],
+    vezesVendido: 200,
+    variantGroupId: "coca-cola",
+    variantName: "600ml"
   },
   {
     id: "prod_006",
@@ -412,7 +461,7 @@ export const products: Product[] = [
     ativo: true, destaque: false, ordem: 25, tags: ["doces", "biscoito"], vezesVendido: 190
   },
   // Novos produtos - Grãos e Cereais
-  { id: "prod_026", nome: "Arroz Integral Tio João 1kg", descricao: "Arroz integral, fonte de fibras.", categoria: "graos", preco: 10.50, precoAntigo: null, emPromocao: false, imagemURL: getImageUrl("prod_026"), imagemThumb: getImageUrl("prod_026"), estoque: 30, estoqueMinimo: 5, unidade: "pacote", peso: "1kg", marca: "Tio João", ativo: true, destaque: false, ordem: 26, tags: ["arroz", "integral", "grãos"], vezesVendido: 50 },
+  { id: "prod_026", nome: "Arroz Integral Tio João 1kg", descricao: "Arroz integral, fonte de fibras.", categoria: "graos", preco: 10.50, precoAntigo: null, emPromocao: false, imagemURL: getImageUrl("prod_026"), imagemThumb: getImageUrl("prod_026"), estoque: 30, estoqueMinimo: 5, unidade: "pacote", peso: "1kg", marca: "Tio João", ativo: true, destaque: false, ordem: 26, tags: ["arroz", "integral", "grãos"], vezesVendido: 50, variantGroupId: "arroz-tio-joao" },
   { id: "prod_027", nome: "Feijão Preto Kicaldo 1kg", descricao: "Feijão preto ideal para feijoada.", categoria: "graos", preco: 9.80, precoAntigo: null, emPromocao: false, imagemURL: getImageUrl("prod_027"), imagemThumb: getImageUrl("prod_027"), estoque: 40, estoqueMinimo: 10, unidade: "pacote", peso: "1kg", marca: "Kicaldo", ativo: true, destaque: false, ordem: 27, tags: ["feijão", "preto", "grãos"], vezesVendido: 80 },
   { id: "prod_028", nome: "Aveia em Flocos Quaker 500g", descricao: "Aveia em flocos para um café da manhã saudável.", categoria: "graos", preco: 12.00, precoAntigo: null, emPromocao: false, imagemURL: getImageUrl("prod_028"), imagemThumb: getImageUrl("prod_028"), estoque: 50, estoqueMinimo: 10, unidade: "caixa", peso: "500g", marca: "Quaker", ativo: true, destaque: false, ordem: 28, tags: ["aveia", "cereal", "grãos"], vezesVendido: 110 },
   { id: "prod_029", nome: "Milho para Pipoca Yoki 500g", descricao: "Milho de pipoca para uma sessão de cinema em casa.", categoria: "graos", preco: 5.50, precoAntigo: null, emPromocao: false, imagemURL: getImageUrl("prod_029"), imagemThumb: getImageUrl("prod_029"), estoque: 60, estoqueMinimo: 15, unidade: "pacote", peso: "500g", marca: "Yoki", ativo: true, destaque: false, ordem: 29, tags: ["pipoca", "milho", "grãos"], vezesVendido: 130 },

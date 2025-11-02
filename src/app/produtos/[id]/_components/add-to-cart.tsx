@@ -18,18 +18,15 @@ export function AddToCart({ product }: { product: Product }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-soft">
-      <div className="flex items-center justify-between">
-        <p className="font-semibold">Quantidade:</p>
-        <QuantitySelector
-          quantity={quantity}
-          setQuantity={setQuantity}
-          maxQuantity={product.estoque}
-        />
-      </div>
+    <div className="mt-8 flex items-center gap-4">
+      <QuantitySelector
+        quantity={quantity}
+        setQuantity={setQuantity}
+        maxQuantity={product.estoque}
+      />
       <Button
         size="lg"
-        className="h-14 w-full text-lg font-bold"
+        className="h-14 w-full flex-1 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-lg font-bold text-white shadow-lg transition-transform duration-200 ease-in-out hover:scale-105 active:scale-100"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
       >
@@ -37,7 +34,7 @@ export function AddToCart({ product }: { product: Product }) {
           "Indisponível"
         ) : (
           <>
-            <ShoppingCart className="mr-2 h-6 w-6" />
+            <ShoppingCart className="mr-2 h-5 w-5" />
             Adicionar {formatPrice(product.preco * quantity)}
           </>
         )}
