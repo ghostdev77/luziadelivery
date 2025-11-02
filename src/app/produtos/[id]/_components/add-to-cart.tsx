@@ -26,7 +26,7 @@ export function AddToCart({ product }: { product: Product }) {
       />
       <Button
         size="lg"
-        className="h-14 w-full flex-1 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 text-lg font-bold text-white shadow-lg transition-transform duration-200 ease-in-out hover:scale-105 active:scale-100"
+        className="h-14 w-full flex-1 rounded-full bg-gradient-to-r from-primary to-blue-400 text-lg font-bold text-white shadow-lg transition-transform duration-200 ease-in-out hover:scale-105 active:scale-100"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
       >

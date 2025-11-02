@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 24 80% 97%; /* Soft, warm off-white */
     --foreground: 220 48% 15%;
     --card: 0 0% 100%;
     --card-foreground: 220 48% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 220 48% 15%;
-    --primary: 216 78% 45%; /* Brighter, more friendly blue */
+    --primary: 215 50% 48%; /* Calm, trustworthy blue */
     --primary-foreground: 0 0% 98%;
     --secondary: 220 13% 96%;
     --secondary-foreground: 220 48% 20%;
     --muted: 220 13% 91%;
     --muted-foreground: 217 38% 47%;
-    --accent: 45 100% 50%; /* Vibrant, pure yellow */
-    --accent-foreground: 220 48% 15%;
+    --accent: 140 60% 40%; /* Fresh, inviting green */
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 91%;
     --input: 220 13% 89%;
-    --ring: 216 78% 45%;
+    --ring: 215 50% 48%;
     --radius: 0.75rem;
 
     --chart-1: 12 76% 61%;
@@ -39,19 +39,19 @@
     --card-foreground: 0 0% 98%;
     --popover: 220 48% 6%;
     --popover-foreground: 0 0% 98%;
-    --primary: 216 78% 65%;
+    --primary: 215 50% 68%;
     --primary-foreground: 220 48% 15%;
     --secondary: 220 48% 12%;
     --secondary-foreground: 0 0% 98%;
     --muted: 220 48% 12%;
     --muted-foreground: 217 38% 60%;
-    --accent: 45 100% 55%;
-    --accent-foreground: 220 48% 15%;
+    --accent: 140 60% 50%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 51%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 48% 15%;
     --input: 220 48% 15%;
-    --ring: 216 78% 65%;
+    --ring: 215 50% 68%;
 
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
@@ -66,7 +66,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-secondary text-foreground;
+    @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
