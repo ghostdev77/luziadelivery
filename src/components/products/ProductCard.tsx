@@ -31,7 +31,7 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
   const buttonTextSize = isSmall ? "text-xs px-2" : "text-sm";
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-shadow duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
       <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-4 text-center">
         <div className="relative overflow-hidden rounded-xl">
           {product.emPromocao && discount > 0 && (
