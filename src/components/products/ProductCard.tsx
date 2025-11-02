@@ -28,7 +28,7 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
   const priceClass = isSmall ? "text-sm" : "text-base";
   const imageHeight = isSmall ? "h-24 sm:h-28" : "h-32 sm:h-40";
   const buttonSize = isSmall ? "sm" : "default";
-  const buttonTextSize = isSmall ? "text-xs" : "text-sm";
+  const buttonTextSize = isSmall ? "text-xs px-2" : "text-sm";
 
   return (
     <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
@@ -82,7 +82,8 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
       <div className="px-4 pb-4">
           <Button
             size={buttonSize}
-            className={cn("h-10 w-full rounded-xl font-bold", buttonTextSize)}
+            variant="default"
+            className={cn("h-10 w-full rounded-xl font-bold bg-accent text-accent-foreground hover:bg-accent/90", buttonTextSize)}
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >

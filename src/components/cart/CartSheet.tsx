@@ -78,7 +78,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
               <CartSummary />
               <Button
                 size="lg"
-                className="h-14 w-full bg-accent text-lg font-bold text-accent-foreground hover:bg-accent/90 disabled:animate-none rounded-full"
+                className="h-14 w-full bg-green-500 text-lg font-bold text-white hover:bg-green-600 disabled:animate-none rounded-full"
                 onClick={handleCheckout}
                 disabled={isProcessing}
               >
