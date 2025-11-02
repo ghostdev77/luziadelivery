@@ -11,9 +11,12 @@ import { Badge } from "@/components/ui/badge";
 
 interface ProductCardProps {
   product: Product;
+  className?: string;
+  titleClassName?: string;
+  priceClassName?: string;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, className, titleClassName, priceClassName }: ProductCardProps) {
   const { addToCart } = useCart();
   const discount = product.emPromocao && product.precoAntigo
     ? Math.round(((product.precoAntigo - product.preco) / product.precoAntigo) * 100)
@@ -22,7 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isOutOfStock = product.estoque === 0;
 
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg">
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg", className)}>
       <Link href={`/produtos/${product.id}`} className="flex flex-col h-full">
         <div className="relative overflow-hidden">
           {product.emPromocao && discount > 0 && (
@@ -49,7 +52,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col p-4">
-          <h3 className="font-headline text-lg font-semibold leading-tight tracking-tight">
+          <h3 className={cn("font-headline text-lg font-semibold leading-tight tracking-tight", titleClassName)}>
             {product.nome}
           </h3>
           {product.peso && <p className="text-sm text-muted-foreground">{product.peso}</p>}
@@ -60,7 +63,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className="font-headline text-2xl font-bold text-primary">
+            <span className={cn("font-headline text-2xl font-bold text-primary", priceClassName)}>
               {formatPrice(product.preco)}
             </span>
           </div>

@@ -1,0 +1,46 @@
+import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Category } from "@/lib/types";
+import { HorizontalRow } from "./HorizontalRow";
+import { cn } from "@/lib/utils";
+
+interface CategoryCardProps {
+    category: Omit<Category, 'ordem' | 'ativa' | 'descricao' | 'cor'>;
+    className?: string;
+    labelClassName?: string;
+}
+
+function CategoryCard({ category, className, labelClassName }: CategoryCardProps) {
+    return (
+        <Link href={`/categorias/${category.id}`}>
+            <Card className={cn("flex h-full flex-col items-center justify-center p-3 text-center transition-all hover:border-accent hover:shadow-md", className)}>
+                <CardContent className="flex flex-col items-center justify-center p-0">
+                <div className="text-3xl sm:text-4xl">{category.icone}</div>
+                <p className={cn("mt-1.5 w-full truncate font-semibold", labelClassName)}>
+                    {category.nome}
+                </p>
+                </CardContent>
+            </Card>
+        </Link>
+    );
+}
+
+interface CategoryRowProps {
+  categories: Category[];
+}
+
+export function CategoryRow({ categories }: CategoryRowProps) {
+  return (
+    <HorizontalRow title="Navegue por Categorias" ariaLabel="Categorias roláveis">
+      {categories.map((c) => (
+        <div key={c.id} className="snap-center shrink-0">
+          <CategoryCard
+            category={c}
+            className="w-28 h-28 md:w-32 md:h-32"
+            labelClassName="text-xs md:text-sm"
+          />
+        </div>
+      ))}
+    </HorizontalRow>
+  );
+}
