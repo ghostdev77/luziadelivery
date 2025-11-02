@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -23,7 +24,7 @@ export function ProductSection({ title, products, href, cardSize = 'default' }: 
   const cardWrapperClass = isSmall ? "w-32" : "w-40 sm:w-44";
 
   return (
-    <HorizontalRow title={title} href={href}>
+    <HorizontalRow title={title} href={href} className="shadow-soft rounded-3xl mb-6">
       {products.map((product) => (
          <div key={product.id} className={cn("snap-start shrink-0", cardWrapperClass)}>
             <ProductCard 

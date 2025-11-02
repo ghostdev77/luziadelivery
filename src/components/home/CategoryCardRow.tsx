@@ -40,7 +40,7 @@ interface CategoryCardRowProps {
 
 export function CategoryCardRow({ categories, title, href }: CategoryCardRowProps) {
   return (
-    <HorizontalRow title={title} href={href} ariaLabel={title}>
+    <HorizontalRow title={title} href={href} ariaLabel={title} className="shadow-soft rounded-3xl mb-6">
       {categories.map((c) => (
         <div key={c.id} className="snap-center shrink-0">
           <CategoryCard

@@ -10,11 +10,12 @@ type Props = {
   ariaLabel?: string;
   href?: string;
   endCard?: React.ReactNode;
+  className?: string;
 };
 
-export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Props) {
+export function HorizontalRow({ title, children, ariaLabel, href, endCard, className }: Props) {
   return (
-    <section className="py-4 md:py-6">
+    <section className={cn("py-4 md:py-6", className)}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-4">
             {title && (

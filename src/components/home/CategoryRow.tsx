@@ -17,7 +17,7 @@ function CategoryCard({ category, className, labelClassName }: CategoryCardProps
             <Card className={cn("flex h-full flex-col items-center justify-center p-3 text-center transition-shadow duration-300 hover:shadow-xl bg-card rounded-2xl", className)}>
                 <CardContent className="flex flex-col items-center justify-center p-0">
                 <div className="text-3xl sm:text-4xl">{category.icone}</div>
-                <p className={cn("mt-2 w-full truncate font-semibold", labelClassName)}>
+                <p className={cn("mt-2 w-20 truncate font-semibold", labelClassName)}>
                     {category.nome}
                 </p>
                 </CardContent>
@@ -32,13 +32,13 @@ interface CategoryRowProps {
 
 export function CategoryRow({ categories }: CategoryRowProps) {
   return (
-    <HorizontalRow title="Navegue por Categorias" ariaLabel="Categorias roláveis">
+    <HorizontalRow title="Navegue por Categorias" ariaLabel="Categorias roláveis" className="shadow-soft rounded-3xl mb-6">
       {categories.map((c) => (
         <div key={c.id} className="snap-center shrink-0">
           <CategoryCard
             category={c}
             className="w-[88px] h-[88px] sm:w-24 sm:h-24"
-            labelClassName="text-[11px] sm:text-xs"
+            labelClassName="text-xs"
           />
         </div>
       ))}

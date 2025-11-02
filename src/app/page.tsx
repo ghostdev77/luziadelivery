@@ -17,6 +17,11 @@ export default function Home() {
   const padaria = products.filter(p => p.categoria === 'padaria').slice(0, 10);
   const hortifruti = products.filter(p => p.categoria === 'hortifruti').slice(0, 10);
   const doces = products.filter(p => p.categoria === 'doces').slice(0, 10);
+  const carnes = products.filter(p => p.categoria === 'carnes').slice(0, 10);
+  const higiene = products.filter(p => p.categoria === 'higiene').slice(0, 10);
+  const graos = products.filter(p => p.categoria === 'graos').slice(0, 10);
+  const mercearia = products.filter(p => p.categoria === 'mercearia').slice(0, 10);
+
 
   const beverageSubCategories = [
     { id: "refrigerantes", nome: "Refrigerantes", icone: "🥤", link: "/categorias/bebidas?filter=refrigerante" },
@@ -29,7 +34,7 @@ export default function Home() {
 
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-6">
       <HeroCarousel banners={banners} />
       <CategoryRow categories={categories} />
       <ProductSection
@@ -42,17 +47,18 @@ export default function Home() {
         products={bestSellers}
         href="/categorias/mais-vendidos"
       />
-      <ProductSection title="🥬 Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
-      <ProductSection title="🍖 Carnes e Aves" products={products.filter(p => p.categoria === 'carnes').slice(0, 10)} href="/categorias/carnes" cardSize="small" />
-      <ProductSection title="🧀 Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
-      <ProductSection title="🍞 Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
-      <ProductSection title="🧹 Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
-      <ProductSection title="🍫 Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" />
+      <ProductSection title="🥬 Hortifruti" products={hortifruti} href="/categorias/hortifruti" />
+      <ProductSection title="🍖 Carnes e Aves" products={carnes} href="/categorias/carnes" />
+      <ProductSection title="🧀 Laticínios e Frios" products={laticinios} href="/categorias/laticinios" />
+      <ProductSection title="🍞 Padaria" products={padaria} href="/categorias/padaria" />
+      <ProductSection title="🧹 Limpeza" products={limpeza} href="/categorias/limpeza" />
+      <ProductSection title="🧼 Higiene Pessoal" products={higiene} href="/categorias/higiene" />
+      <ProductSection title="🌾 Grãos e Cereais" products={graos} href="/categorias/graos" />
+      <ProductSection title="🥫 Mercearia" products={mercearia} href="/categorias/mercearia" />
+      <ProductSection title="🍫 Doces e Biscoitos" products={doces} href="/categorias/doces" />
       <CategoryCardRow title="🥤 Bebidas" categories={beverageSubCategories} href="/categorias/bebidas"/>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <HowItWorks />
-      </div>
+      <HowItWorks />
       <div className="h-16"></div>
     </div>
   );

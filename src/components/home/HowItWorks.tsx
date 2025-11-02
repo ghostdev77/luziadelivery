@@ -20,13 +20,13 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-12 md:py-16 shadow-soft rounded-3xl mb-6">
       <h2 className="mb-8 text-center font-headline text-3xl font-bold tracking-tight">
         Como Funciona
       </h2>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-3 container mx-auto px-4 sm:px-6 lg:px-8">
         {steps.map((step, index) => (
-          <Card key={index} className="text-center rounded-2xl shadow-soft">
+          <Card key={index} className="text-center rounded-2xl shadow-soft bg-transparent border-none">
             <CardHeader className="p-8">
               <CardTitle className="mx-auto mb-4 text-5xl">{step.step}</CardTitle>
               <CardTitle className="font-headline text-xl">{step.title}</CardTitle>
