@@ -23,7 +23,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Pro
                 </h2>
             )}
             {href && (
-                <Button variant="ghost" asChild className="hidden md:inline-flex text-sm font-medium text-primary hover:text-primary/80">
+                <Button variant="ghost" asChild className="hidden md:inline-flex text-sm font-medium text-accent hover:text-accent/80">
                     <Link href={href}>
                         Ver todos
                         <ChevronRight className="h-4 w-4 ml-1" />
@@ -46,7 +46,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Pro
           {href && (
             <div className={cn("snap-start shrink-0 flex items-center justify-center w-32 sm:w-36")}>
               {endCard ? endCard : (
-                <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl">
+                <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl border-accent text-accent hover:bg-accent/10">
                     <Link href={href}>
                         Ver todos
                         <ArrowRight className="h-5 w-5" />
@@ -60,7 +60,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Pro
       </div>
       {href && (
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:hidden">
-              <Button asChild size="lg" className="w-full bg-gradient-to-r from-primary to-blue-400 text-white font-bold rounded-full shadow-lg">
+              <Button asChild size="lg" className="w-full bg-accent text-accent-foreground font-bold rounded-full shadow-lg">
                   <Link href={href}>
                       Ver todos
                       <ArrowRight className="h-4 w-4 ml-2" />
