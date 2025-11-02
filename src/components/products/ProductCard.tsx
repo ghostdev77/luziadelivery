@@ -26,9 +26,9 @@ export function ProductCard({ product, className, imageClassName, titleClassName
   const isOutOfStock = product.estoque === 0;
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-col h-full p-2.5">
-        <div className="relative overflow-hidden rounded-lg">
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
+      <Link href={`/produtos/${product.id}`} className="flex flex-col h-full p-3">
+        <div className="relative overflow-hidden rounded-xl">
           {product.emPromocao && discount > 0 && (
             <Badge
               variant="destructive"
@@ -52,8 +52,8 @@ export function ProductCard({ product, className, imageClassName, titleClassName
           />
         </div>
 
-        <div className="flex flex-1 flex-col pt-3">
-          <h3 className={cn("font-headline font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-lg")}>
+        <div className="flex flex-1 flex-col pt-4">
+          <h3 className={cn("font-headline font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-base")}>
             {product.nome}
           </h3>
           
@@ -74,10 +74,10 @@ export function ProductCard({ product, className, imageClassName, titleClassName
 
         </div>
       </Link>
-      <div className="mt-auto px-2.5 pb-2.5">
+      <div className="mt-auto px-3 pb-3">
           <Button
             size={cn(titleClassName?.includes("text-sm") ? "sm" : "default")}
-            className="h-10 w-full text-sm font-semibold"
+            className="h-10 w-full text-sm font-bold"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >

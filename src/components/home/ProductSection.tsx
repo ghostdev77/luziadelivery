@@ -19,8 +19,8 @@ export function ProductSection({ title, products, href, cardSize = 'default' }: 
   const isSmall = cardSize === 'small';
 
   const cardWrapperClass = isSmall ? "w-40" : "w-56 md:w-64";
-  const cardTitleClass = isSmall ? "text-sm" : "text-lg";
-  const cardPriceClass = isSmall ? "text-lg" : "text-2xl";
+  const cardTitleClass = isSmall ? "text-sm" : "text-base";
+  const cardPriceClass = isSmall ? "text-xl" : "text-2xl";
   const cardImageHeight = isSmall ? "h-32" : "h-48";
 
   return (
@@ -38,7 +38,7 @@ export function ProductSection({ title, products, href, cardSize = 'default' }: 
       ))}
       {href && (
         <div className={cn("snap-start shrink-0 flex items-center justify-center", cardWrapperClass)}>
-            <Button variant="outline" asChild className="h-full w-full flex-col gap-2">
+            <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl">
                 <Link href={href}>
                     Ver todos
                     <ArrowRight className="h-6 w-6" />

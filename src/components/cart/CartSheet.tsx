@@ -56,7 +56,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="flex w-full flex-col sm:max-w-lg">
+      <SheetContent className="flex w-full flex-col sm:max-w-lg rounded-l-2xl">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 font-headline text-2xl">
             <ShoppingCart className="h-6 w-6" />
@@ -66,8 +66,8 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
         <Separator className="my-4" />
         {cartItems.length > 0 ? (
           <>
-            <ScrollArea className="flex-grow pr-4">
-              <div className="flex flex-col divide-y">
+            <ScrollArea className="flex-grow pr-4 -mr-6">
+              <div className="flex flex-col divide-y pr-6">
                 {cartItems.map((item) => (
                   <CartItem key={item.id} item={item} />
                 ))}
@@ -78,7 +78,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
               <CartSummary />
               <Button
                 size="lg"
-                className="h-14 w-full bg-accent text-lg font-bold text-accent-foreground hover:bg-accent/90 animate-pulse-bright disabled:animate-none"
+                className="h-14 w-full bg-accent text-lg font-bold text-accent-foreground hover:bg-accent/90 disabled:animate-none"
                 onClick={handleCheckout}
                 disabled={isProcessing}
               >
@@ -95,7 +95,7 @@ export function CartSheet({ open, onOpenChange }: CartSheetProps) {
           </>
         ) : (
           <div className="flex flex-grow flex-col items-center justify-center gap-4 text-center">
-            <ShoppingCart className="h-24 w-24 text-muted-foreground/30" strokeWidth={1} />
+            <ShoppingCart className="h-24 w-24 text-muted-foreground/20" strokeWidth={1} />
             <h3 className="font-headline text-xl font-semibold">Seu carrinho está vazio</h3>
             <p className="text-muted-foreground">Adicione produtos para começar suas compras.</p>
             <SheetClose asChild>

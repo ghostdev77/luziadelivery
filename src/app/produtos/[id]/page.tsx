@@ -5,9 +5,8 @@ import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { Star, Package, Tag, CheckCircle } from 'lucide-react';
+import { Star, Package, Tag, CheckCircle, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
 import { AddToCart } from './_components/add-to-cart';
 import { RecommendedProducts } from '@/components/products/RecommendedProducts';
 
@@ -30,11 +29,11 @@ export default function ProductPage({ params }: ProductPageProps) {
 
   const category = categories.find((c) => c.id === product.categoria);
   const discount = product.emPromocao && product.precoAntigo
-    ? Math.round(((product.precoAntigo - product.preco) / product.preco) * 100)
+    ? Math.round(((product.precoAntigo - product.preco) / product.precoAntigo) * 100)
     : 0;
 
   return (
-    <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    <div className="container mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-primary">Home</Link>
             <ChevronRight className="h-4 w-4" />
@@ -47,14 +46,14 @@ export default function ProductPage({ params }: ProductPageProps) {
             <span className="font-semibold text-primary">{product.nome}</span>
         </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
+      <div className="grid gap-8 md:grid-cols-2 lg:gap-16">
         <div className="relative">
           <Image
             src={product.imagemURL}
             alt={product.nome}
             width={800}
             height={800}
-            className="w-full rounded-lg border object-cover shadow-lg"
+            className="w-full rounded-3xl border object-cover shadow-soft"
             priority
             data-ai-hint="product image"
           />
@@ -91,7 +90,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             {product.estoque > 0 ? (
                 <div className="flex items-center gap-2 font-semibold text-green-600">
                     <CheckCircle className="h-5 w-5" />
-                    <span>{product.estoque} unidades em estoque</span>
+                    <span>{product.estoque > 10 ? "Disponível em estoque" : `${product.estoque} unidades restantes`}</span>
                 </div>
             ) : (
                 <div className="flex items-center gap-2 font-semibold text-destructive">

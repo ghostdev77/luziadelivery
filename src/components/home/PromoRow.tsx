@@ -8,7 +8,7 @@ export function PromoRow({ products }: { products: Product[] }) {
     return null;
   }
   return (
-    <HorizontalRow title="⭐ Promoções do Dia" ariaLabel="Promoções do dia roláveis">
+    <HorizontalRow title="⭐ Mais Vendidos" ariaLabel="Mais vendidos roláveis">
       {products.map((p) => (
         <div key={p.id} className="snap-start shrink-0 w-56 md:w-64">
           <ProductCard

@@ -34,12 +34,12 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-background border-t">
       <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-4">
-            <Logo isWhite />
-            <p className="max-w-xs text-sm text-primary-foreground/80">
+            <Logo />
+            <p className="max-w-xs text-sm text-muted-foreground">
               {siteConfig.mensagemRodape}
             </p>
             <div className="flex space-x-4">
@@ -49,7 +49,7 @@ export function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-foreground/80 transition hover:text-primary-foreground"
+                  className="text-muted-foreground transition hover:text-primary"
                 >
                   <span className="sr-only">{link.name}</span>
                   {/* You can add icons here */}
@@ -61,14 +61,14 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:col-span-2">
             <div className="space-y-4">
-              <h3 className="font-headline text-base font-semibold text-accent">
+              <h3 className="font-headline text-sm font-semibold text-foreground">
                 📱 Contato
               </h3>
-              <ul className="space-y-2 text-sm text-primary-foreground/80">
+              <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
                   <a
                     href={`https://wa.me/${siteConfig.whatsappNumero}`}
-                    className="transition hover:text-primary-foreground"
+                    className="transition hover:text-primary"
                   >
                     {siteConfig.whatsappNumero}
                   </a>
@@ -81,23 +81,23 @@ export function Footer() {
               </ul>
             </div>
             <div className="space-y-4">
-              <h3 className="font-headline text-base font-semibold text-accent">
+              <h3 className="font-headline text-sm font-semibold text-foreground">
                 🕐 Horários
               </h3>
-              <ul className="space-y-2 text-sm text-primary-foreground/80">
+              <ul className="space-y-2 text-sm text-muted-foreground">
                   <li>Seg-Sáb: {siteConfig.horarioAbertura} - {siteConfig.horarioFechamento}</li>
                   <li>Domingo: Fechado</li>
               </ul>
             </div>
             {footerSections.map((section) => (
               <div key={section.title} className="space-y-4">
-                <h3 className="font-headline text-base font-semibold text-accent">
+                <h3 className="font-headline text-sm font-semibold text-foreground">
                   {section.title}
                 </h3>
                 <ul className="space-y-2 text-sm">
                   {section.links.map((link) => (
                     <li key={link.name}>
-                      <Link href={link.href} className="text-primary-foreground/80 transition hover:text-primary-foreground">
+                      <Link href={link.href} className="text-muted-foreground transition hover:text-primary">
                         {link.name}
                       </Link>
                     </li>
@@ -108,7 +108,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-primary-foreground/10 pt-8 text-center text-sm text-primary-foreground/60">
+        <div className="mt-8 border-t border-border pt-8 text-center text-xs text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Luzia Delivery. Todos os direitos reservados.</p>
           <p>Feito com ❤️ no Maranhão</p>
         </div>

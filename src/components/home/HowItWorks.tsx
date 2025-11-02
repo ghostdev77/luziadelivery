@@ -26,8 +26,8 @@ export function HowItWorks() {
       </h2>
       <div className="grid gap-6 md:grid-cols-3">
         {steps.map((step, index) => (
-          <Card key={index} className="text-center">
-            <CardHeader>
+          <Card key={index} className="text-center rounded-2xl shadow-soft">
+            <CardHeader className="p-8">
               <CardTitle className="mx-auto mb-4 text-5xl">{step.step}</CardTitle>
               <CardTitle className="font-headline text-xl">{step.title}</CardTitle>
               <CardDescription className="pt-2">{step.description}</CardDescription>

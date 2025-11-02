@@ -24,7 +24,7 @@ export function CartItem({ item }: CartItemProps) {
         alt={item.nome}
         width={80}
         height={80}
-        className="rounded-md border object-cover"
+        className="rounded-lg border object-cover"
         data-ai-hint="product image"
       />
       <div className="flex-1">
@@ -43,7 +43,7 @@ export function CartItem({ item }: CartItemProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-muted-foreground hover:text-destructive"
+              className="h-8 w-8 text-muted-foreground hover:text-destructive rounded-full"
               onClick={() => removeFromCart(item.id)}
               aria-label={`Remover ${item.nome} do carrinho`}
             >

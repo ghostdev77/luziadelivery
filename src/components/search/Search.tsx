@@ -24,16 +24,16 @@ export function Search() {
     return allProducts.filter(p => 
       p.nome.toLowerCase().includes(debouncedSearchTerm.toLowerCase()) || 
       p.tags.some(tag => tag.toLowerCase().includes(debouncedSearchTerm.toLowerCase()))
-    ).slice(0, 10);
+    ).slice(0, 5);
   }, [debouncedSearchTerm]);
 
   useEffect(() => {
-    if (searchResults.length > 0) {
+    if (debouncedSearchTerm.length > 1) {
       setIsOpen(true);
     } else {
       setIsOpen(false);
     }
-  }, [searchResults]);
+  }, [debouncedSearchTerm]);
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -60,10 +60,10 @@ export function Search() {
           <Input
             type="search"
             placeholder="Buscar produtos..."
-            className="w-full pl-9"
+            className="w-full pl-9 rounded-full h-11 bg-secondary hover:bg-muted focus:bg-background"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            onFocus={() => searchResults.length > 0 && setIsOpen(true)}
+            onFocus={() => debouncedSearchTerm.length > 1 && setIsOpen(true)}
           />
         </PopoverAnchor>
         {searchTerm && (
@@ -72,19 +72,19 @@ export function Search() {
             </button>
         )}
       </div>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" onOpenAutoFocus={(e) => e.preventDefault()}>
-        <div className="flex flex-col">
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0 rounded-2xl shadow-xl mt-2" onOpenAutoFocus={(e) => e.preventDefault()}>
+        <div className="flex flex-col max-h-80 overflow-y-auto">
           {searchResults.map(product => (
             <Link 
               href={`/produtos/${product.id}`}
               key={product.id}
-              className="flex items-center gap-4 p-3 hover:bg-accent"
+              className="flex items-center gap-4 p-3 hover:bg-accent first:rounded-t-2xl last:rounded-b-2xl"
               onClick={() => setIsOpen(false)}
             >
-              <Image src={product.imagemThumb} alt={product.nome} width={40} height={40} className="rounded-md object-cover" data-ai-hint="product image"/>
+              <Image src={product.imagemThumb} alt={product.nome} width={48} height={48} className="rounded-lg object-cover" data-ai-hint="product image"/>
               <div className="flex-1">
-                <p className="font-semibold">{product.nome}</p>
-                <p className="text-sm text-primary">{formatPrice(product.preco)}</p>
+                <p className="font-semibold text-sm line-clamp-1">{product.nome}</p>
+                <p className="text-sm text-primary font-semibold">{formatPrice(product.preco)}</p>
               </div>
             </Link>
           ))}

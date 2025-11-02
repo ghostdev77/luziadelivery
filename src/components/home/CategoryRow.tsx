@@ -12,11 +12,11 @@ interface CategoryCardProps {
 
 function CategoryCard({ category, className, labelClassName }: CategoryCardProps) {
     return (
-        <Link href={`/categorias/${category.id}`}>
-            <Card className={cn("flex h-full flex-col items-center justify-center p-3 text-center transition-all hover:border-accent hover:shadow-md", className)}>
+        <Link href={`/categorias/${category.id}`} className="block transition-transform duration-300 ease-in-out hover:-translate-y-1">
+            <Card className={cn("flex h-full flex-col items-center justify-center p-3 text-center transition-shadow duration-300 hover:shadow-xl bg-card rounded-2xl", className)}>
                 <CardContent className="flex flex-col items-center justify-center p-0">
                 <div className="text-3xl sm:text-4xl">{category.icone}</div>
-                <p className={cn("mt-1.5 w-full truncate font-semibold", labelClassName)}>
+                <p className={cn("mt-2 w-full truncate font-semibold", labelClassName)}>
                     {category.nome}
                 </p>
                 </CardContent>

@@ -86,7 +86,7 @@ export function ProductList({ initialProducts }: ProductListProps) {
         <div className="flex flex-col gap-4 mb-8 md:flex-row md:items-center md:justify-between">
           <Input 
             placeholder="Buscar nesta categoria..."
-            className="max-w-sm"
+            className="max-w-sm rounded-full"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -94,9 +94,9 @@ export function ProductList({ initialProducts }: ProductListProps) {
             <div className="lg:hidden">
               <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                 <SheetTrigger asChild>
-                  <Button variant="outline"><Filter className="mr-2 h-4 w-4" /> Filtros</Button>
+                  <Button variant="outline" className='rounded-full'><Filter className="mr-2 h-4 w-4" /> Filtros</Button>
                 </SheetTrigger>
-                <SheetContent side="left" className="w-4/5 p-6 overflow-y-auto">
+                <SheetContent side="left" className="w-4/5 p-6 overflow-y-auto rounded-r-2xl">
                   {sidebar}
                 </SheetContent>
               </Sheet>
@@ -104,7 +104,7 @@ export function ProductList({ initialProducts }: ProductListProps) {
             <div className="flex items-center gap-2">
                 <span className="text-sm shrink-0 font-medium text-muted-foreground">Ordenar por:</span>
                 <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
-                    <SelectTrigger className="w-[180px]">
+                    <SelectTrigger className="w-[180px] rounded-full">
                         <SelectValue placeholder="Relevância" />
                     </SelectTrigger>
                     <SelectContent>

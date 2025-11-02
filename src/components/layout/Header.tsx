@@ -17,6 +17,7 @@ import { isStoreOpen } from "@/lib/utils";
 export function Header() {
   const { isCartOpen, setIsCartOpen } = useCart();
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     // Check on client-side to avoid hydration mismatch
@@ -25,11 +26,21 @@ export function Header() {
     
     // Optional: check periodically
     const interval = setInterval(updateStoreStatus, 60000); // every minute
-    return () => clearInterval(interval);
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-sm">
+    <header className={`sticky top-0 z-40 w-full border-b transition-all duration-300 ${isScrolled ? 'bg-background/95 backdrop-blur-sm' : 'bg-background/0 border-transparent'}`}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <MobileNav />
@@ -49,7 +60,7 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="sm:hidden">
+        <div className="absolute left-1/2 -translate-x-1/2 sm:hidden">
           <Link href="/">
             <Logo />
           </Link>
@@ -60,11 +71,11 @@ export function Header() {
             <Search />
           </div>
           <div
-            className={`hidden items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold sm:flex ${
+            className={`hidden items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold sm:flex transition-colors ${
               isOpen ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
             }`}
           >
-            <div className={`h-2.5 w-2.5 rounded-full ${isOpen ? "bg-green-500" : "bg-red-500"}`}></div>
+            <div className={`h-2 w-2.5 animate-pulse rounded-full ${isOpen ? "bg-green-500" : "bg-red-500"}`}></div>
             {isOpen ? "Aberto" : "Fechado"}
           </div>
           <CartButton />
@@ -79,12 +90,12 @@ function MobileNav() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="lg:hidden">
+        <Button variant="outline" size="icon" className="lg:hidden rounded-full">
           <Menu className="h-5 w-5" />
           <span className="sr-only">Abrir menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="flex flex-col p-0">
+      <SheetContent side="left" className="flex flex-col p-0 max-w-[300px]">
         <div className="p-4">
           <Logo />
         </div>
@@ -92,20 +103,20 @@ function MobileNav() {
         <div className="p-4">
           <Search />
         </div>
-        <nav className="flex-grow space-y-2 px-4">
+        <nav className="flex-grow space-y-1 px-4">
           <SheetClose asChild>
-            <Link href="/" className="block rounded-md px-3 py-2 text-base font-medium hover:bg-accent">
+            <Link href="/" className="block rounded-lg px-3 py-2 text-base font-medium hover:bg-accent">
                 Início
             </Link>
           </SheetClose>
-          <p className="px-3 text-sm font-semibold text-muted-foreground">Categorias</p>
+          <p className="px-3 pt-4 pb-2 text-sm font-semibold text-muted-foreground">Categorias</p>
           {categories.map((category) => (
             <SheetClose asChild key={category.id}>
               <Link
                 href={`/categorias/${category.id}`}
-                className="block rounded-md px-3 py-2 text-base font-medium hover:bg-accent"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-base font-medium hover:bg-accent"
               >
-                {category.icone} {category.nome}
+                <span className="text-xl">{category.icone}</span> {category.nome}
               </Link>
             </SheetClose>
           ))}

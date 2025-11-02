@@ -6,10 +6,10 @@ import { PromoRow } from '@/components/home/PromoRow';
 import { banners, categories, products } from '@/lib/mock-data';
 
 export default function Home() {
-  const weeklyOffers = products.filter((p) => p.emPromocao).slice(0, 8);
+  const weeklyOffers = products.filter((p) => p.emPromocao).slice(0, 10);
   const bestSellers = products
     .sort((a, b) => (b.vezesVendido ?? 0) - (a.vezesVendido ?? 0))
-    .slice(0, 8);
+    .slice(0, 10);
   
   const bebidas = products.filter(p => p.categoria === 'bebidas').slice(0, 10);
   const laticinios = products.filter(p => p.categoria === 'laticinios').slice(0, 10);
@@ -20,7 +20,7 @@ export default function Home() {
 
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col space-y-4">
       <BannerCarousel banners={banners} />
       <CategoryRow categories={categories} />
       <ProductSection
@@ -38,6 +38,7 @@ export default function Home() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <HowItWorks />
       </div>
+      <div className="h-16"></div>
     </div>
   );
 }

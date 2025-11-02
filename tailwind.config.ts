@@ -63,9 +63,16 @@ export default {
         },
       },
       borderRadius: {
+        "3xl": "calc(var(--radius) + 12px)",
+        "2xl": "calc(var(--radius) + 6px)",
+        xl: "calc(var(--radius) + 2px)",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      boxShadow: {
+        'soft': '0 4px 20px rgba(0,0,0,0.05)',
+        'xl': '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)',
       },
       keyframes: {
         "accordion-down": {
@@ -77,8 +84,8 @@ export default {
           to: { height: "0" },
         },
         "pulse-bright": {
-          "0%, 100%": { transform: "scale(1)", boxShadow: "0 4px 15px rgba(245, 184, 65, 0.4)" },
-          "50%": { transform: "scale(1.05)", boxShadow: "0 6px 20px rgba(245, 184, 65, 0.6)" },
+          "0%, 100%": { transform: "scale(1)", boxShadow: "0 4px 15px hsl(var(--accent) / 0.4)" },
+          "50%": { transform: "scale(1.05)", boxShadow: "0 6px 20px hsl(var(--accent) / 0.6)" },
         }
       },
       animation: {

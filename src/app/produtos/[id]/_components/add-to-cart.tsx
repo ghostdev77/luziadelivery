@@ -18,7 +18,7 @@ export function AddToCart({ product }: { product: Product }) {
   };
 
   return (
-    <div className="flex flex-col gap-4 rounded-lg border bg-secondary/50 p-4">
+    <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-soft">
       <div className="flex items-center justify-between">
         <p className="font-semibold">Quantidade:</p>
         <QuantitySelector

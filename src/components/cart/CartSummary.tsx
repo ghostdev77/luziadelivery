@@ -11,7 +11,7 @@ export function CartSummary() {
   const total = subtotal + deliveryFee;
 
   return (
-    <div className="space-y-3 rounded-lg bg-muted/50 p-4">
+    <div className="space-y-3 rounded-xl bg-muted/50 p-4">
         <h4 className="font-headline text-lg font-semibold">📋 Resumo do Pedido</h4>
         <div className="space-y-2 text-sm">
             <div className="flex justify-between">
