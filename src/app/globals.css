@@ -10,7 +10,7 @@
     --card-foreground: 220 48% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 220 48% 15%;
-    --primary: 215 50% 48%; /* Calm, trustworthy blue */
+    --primary: 220 48% 28%; /* Deep, professional blue */
     --primary-foreground: 0 0% 98%;
     --secondary: 220 13% 96%;
     --secondary-foreground: 220 48% 20%;
@@ -22,7 +22,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 91%;
     --input: 220 13% 89%;
-    --ring: 215 50% 48%;
+    --ring: 220 48% 28%;
     --radius: 0.75rem;
 
     --chart-1: 12 76% 61%;
