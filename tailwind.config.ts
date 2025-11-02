@@ -84,14 +84,14 @@ export default {
           to: { height: "0" },
         },
         "pulse-bright": {
-          "0%, 100%": { transform: "scale(1)", boxShadow: "0 4px 15px hsl(var(--accent) / 0.4)" },
-          "50%": { transform: "scale(1.05)", boxShadow: "0 6px 20px hsl(var(--accent) / 0.6)" },
+          "0%, 100%": { transform: "scale(1)", boxShadow: "0 4px 15px hsl(var(--primary) / 0.2)" },
+          "50%": { transform: "scale(1.02)", boxShadow: "0 6px 25px hsl(var(--primary) / 0.3)" },
         }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "pulse-bright": "pulse-bright 2s infinite ease-in-out",
+        "pulse-bright": "pulse-bright 2.5s infinite ease-in-out",
       },
     },
   },

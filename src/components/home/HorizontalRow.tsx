@@ -18,7 +18,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Pro
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-4">
             {title && (
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-center sm:text-left flex-1 sm:flex-none">
+                <h2 className="text-xl md:text-2xl font-bold tracking-tight sm:text-left flex-1 sm:flex-none">
                     {title}
                 </h2>
             )}
@@ -60,7 +60,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Pro
       </div>
       {href && (
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:hidden">
-              <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button asChild size="lg" className="w-full bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-bold animate-pulse-bright rounded-full shadow-lg">
                   <Link href={href}>
                       Ver todos
                       <ArrowRight className="h-4 w-4 ml-2" />
