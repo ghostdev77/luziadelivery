@@ -73,7 +73,6 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       title: "Produto adicionado! 🛒",
       description: `${product.nome} foi adicionado ao seu carrinho.`,
     });
-    setIsCartOpen(true);
   };
 
   const removeFromCart = (productId: string) => {
