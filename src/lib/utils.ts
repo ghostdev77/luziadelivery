@@ -30,6 +30,11 @@ export function isStoreOpen(config: Config): boolean {
   try {
     const [horaAbertura, minutoAbertura] = config.horarioAbertura.split(':').map(Number);
     const [horaFechamento, minutoFechamento] = config.horarioFechamento.split(':').map(Number);
+
+    // Se a loja abre às 00:00 e fecha às 23:59, está sempre aberta nos dias de funcionamento.
+    if (horaAbertura === 0 && minutoAbertura === 0 && horaFechamento === 23 && minutoFechamento === 59) {
+      return true;
+    }
     
     const horaAtualDecimal = agora.getHours() + agora.getMinutes() / 60;
     const aberturaDecimal = horaAbertura + minutoAbertura / 60;
