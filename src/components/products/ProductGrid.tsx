@@ -13,12 +13,12 @@ export function ProductGrid({ products, cardSize = 'default' }: ProductGridProps
     }
 
     const isSmall = cardSize === 'small';
-    const cardTitleClass = isSmall ? "text-sm" : "text-base";
-    const cardPriceClass = isSmall ? "text-xl" : "text-2xl";
-    const cardImageHeight = isSmall ? "h-32" : "h-48";
+    const cardTitleClass = isSmall ? "text-xs" : "text-sm";
+    const cardPriceClass = isSmall ? "text-base" : "text-lg";
+    const cardImageHeight = isSmall ? "h-24" : "h-32";
     
     return (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {products.map((product) => (
                 <ProductCard 
                   key={product.id} 

@@ -2,6 +2,10 @@ import React from "react";
 import { HorizontalRow } from "./HorizontalRow";
 import { ProductCard } from "../products/ProductCard";
 import type { Product } from "@/lib/types";
+import { Button } from "../ui/button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function PromoRow({ products }: { products: Product[] }) {
   if (!products || products.length === 0) {
@@ -19,6 +23,14 @@ export function PromoRow({ products }: { products: Product[] }) {
           />
         </div>
       ))}
+       <div className={cn("snap-start shrink-0 flex items-center justify-center", "w-48 md:w-56")}>
+            <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl">
+                <Link href={'/categorias/mais-vendidos'}>
+                    Ver todos
+                    <ArrowRight className="h-6 w-6" />
+                </Link>
+            </Button>
+        </div>
     </HorizontalRow>
   );
 }
