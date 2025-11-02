@@ -1,9 +1,9 @@
-import { BannerCarousel } from '@/components/home/BannerCarousel';
+
 import { CategoryRow } from '@/components/home/CategoryRow';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { ProductSection } from '@/components/home/ProductSection';
 import { PromoRow } from '@/components/home/PromoRow';
-import { banners, categories, products } from '@/lib/mock-data';
+import { categories, products } from '@/lib/mock-data';
 
 export default function Home() {
   const weeklyOffers = products.filter((p) => p.emPromocao).slice(0, 10);
@@ -21,7 +21,14 @@ export default function Home() {
 
   return (
     <div className="flex flex-col space-y-4">
-      <BannerCarousel banners={banners} />
+      <section className="w-full container px-4 sm:px-6 lg:px-8 pt-16 md:pt-24 text-center">
+        <h1 className="font-headline text-5xl md:text-7xl font-bold tracking-tight bg-gradient-to-r from-primary to-accent/80 text-transparent bg-clip-text">
+          Luzia Delivery
+        </h1>
+        <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          Seu supermercado online. Rápido, fácil e na porta da sua casa.
+        </p>
+      </section>
       <CategoryRow categories={categories} />
       <ProductSection
         title="🔥 Ofertas da Semana"
