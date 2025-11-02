@@ -18,25 +18,30 @@ function formatPrice(price: number) {
 }
 
 const formatarMensagemWhatsApp = (cartItems: CartItem[], subtotal: number) => {
-  let msg = `🛒 *MEU PEDIDO - LUZIA DELIVERY*\n\n`;
-  msg += `Olá! Gostaria de fazer este pedido:\n\n`;
-  msg += `*ITENS:*\n`;
+  const data = new Date().toLocaleString("pt-BR", {timeZone: "America/Sao_Paulo"});
+  let msg = `🛍️ *NOVO PEDIDO - LUZIA DELIVERY*\n`;
+  msg += `*Data:* ${data}\n\n`;
+  msg += `Olá! Gostaria de fazer o seguinte pedido:\n\n`;
+  msg += `*ITENS DO CARRINHO:*\n`;
+  msg += `------------------------------------\n`;
   
-  cartItems.forEach((item, index) => {
-    msg += `${index + 1}. ${item.quantity}x ${item.nome}\n`;
-    msg += `   ${formatPrice(item.preco)} cada = *${formatPrice(item.preco * item.quantity)}*\n\n`;
+  cartItems.forEach((item) => {
+    msg += `*${item.quantity}x* ${item.nome}\n`;
+    msg += `   (Preço Un: ${formatPrice(item.preco)} | Subtotal: *${formatPrice(item.preco * item.quantity)}*)\n\n`;
   });
   
-  msg += `------------------------------------\n\n`;
-  msg += `*RESUMO:*\n`;
-  msg += `Produtos: ${formatPrice(subtotal)}\n`;
-  msg += `Entrega: ${formatPrice(siteConfig.taxaEntrega)}\n`;
+  msg += `------------------------------------\n`;
+  msg += `*RESUMO DO PEDIDO:*\n`;
+  msg += `Subtotal dos Produtos: *${formatPrice(subtotal)}*\n`;
+  msg += `Taxa de Entrega: *${formatPrice(siteConfig.taxaEntrega)}*\n`;
   
   const total = subtotal + siteConfig.taxaEntrega;
   
   msg += `------------------------------------\n`;
-  msg += `*TOTAL: ${formatPrice(total)}*\n\n`;
-  msg += `Aguardo confirmação! 😊`;
+  msg += `*VALOR TOTAL: ${formatPrice(total)}*\n\n`;
+  msg += `------------------------------------\n\n`;
+  msg += `*Aguardando confirmação do pedido.*\n`;
+  msg += `Obrigado! 😊`;
   
   return msg;
 };
