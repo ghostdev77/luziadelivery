@@ -51,19 +51,19 @@ export default function ProductPage({ params }: ProductPageProps) {
             <span className="font-semibold text-primary">{product.nome}</span>
         </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:gap-16">
-        <div className="relative">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:gap-12">
+        <div className="relative md:col-span-2">
           <Image
             src={product.imagemURL}
             alt={product.nome}
-            width={800}
-            height={800}
+            width={600}
+            height={600}
             className="aspect-square w-full rounded-3xl border-2 border-gray-100 bg-white object-contain p-4 shadow-soft transition-shadow duration-300 hover:shadow-xl"
             priority
             data-ai-hint="product image"
           />
         </div>
-        <div className="flex flex-col">
+        <div className="flex flex-col md:col-span-3">
           {product.emPromocao && discount > 0 && (
             <Badge variant="destructive" className="w-fit">
               {discount}% OFF
@@ -118,7 +118,7 @@ export default function ProductPage({ params }: ProductPageProps) {
             </div>
           </div>
           
-          <div className="mt-auto">
+          <div className="mt-auto pt-6">
             <AddToCart product={product} />
           </div>
 
