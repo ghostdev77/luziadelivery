@@ -12,13 +12,13 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
       <h2 className="mb-8 text-center font-headline text-3xl font-bold tracking-tight">
         📂 Navegue por Categorias
       </h2>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
         {categories.map((category) => (
           <Link href={`/categorias/${category.id}`} key={category.id}>
-            <Card className="flex h-full flex-col items-center justify-center p-4 text-center transition-all hover:border-accent hover:shadow-md">
+            <Card className="flex h-full flex-col items-center justify-center p-3 text-center transition-all hover:border-accent hover:shadow-md">
               <CardContent className="p-0">
-                <div className="text-5xl">{category.icone}</div>
-                <p className="mt-2 font-semibold">{category.nome}</p>
+                <div className="text-4xl">{category.icone}</div>
+                <p className="mt-1.5 text-sm font-semibold">{category.nome}</p>
               </CardContent>
             </Card>
           </Link>

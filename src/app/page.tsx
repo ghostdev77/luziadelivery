@@ -18,12 +18,12 @@ export default function Home() {
     <div className="flex flex-col">
       <BannerCarousel banners={banners} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <CategoryGrid categories={categories} />
         <ProductSection
           title="🔥 Ofertas da Semana"
           products={weeklyOffers}
           href="/categorias/ofertas"
         />
-        <CategoryGrid categories={categories} />
 
         <section className="py-12 md:py-16">
           <div className="mb-8 flex items-center justify-between">
