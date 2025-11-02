@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "../products/ProductCard";
@@ -21,10 +23,7 @@ export function ProductSection({ title, products, href, cardSize = 'default', la
   const isSmall = cardSize === 'small';
 
   const cardWrapperClass = isSmall ? "w-36" : "w-48 md:w-56";
-  const cardTitleClass = isSmall ? "text-xs" : "text-sm";
-  const cardPriceClass = isSmall ? "text-base" : "text-lg";
-  const cardImageHeight = isSmall ? "h-24" : "h-32";
-
+  
   if (layout === 'grid') {
     return (
         <section className="py-8 md:py-12">
@@ -49,15 +48,13 @@ export function ProductSection({ title, products, href, cardSize = 'default', la
   }
 
   return (
-    <HorizontalRow title={title}>
+    <HorizontalRow title={title} href={href}>
       {products.map((product) => (
          <div key={product.id} className={cn("snap-start shrink-0", cardWrapperClass)}>
             <ProductCard 
               product={product} 
               className="h-full"
-              imageClassName={cardImageHeight}
-              titleClassName={cardTitleClass}
-              priceClassName={cardPriceClass}
+              cardSize={cardSize}
             />
         </div>
       ))}

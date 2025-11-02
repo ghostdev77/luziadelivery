@@ -2,7 +2,6 @@
 import { CategoryRow } from '@/components/home/CategoryRow';
 import { HowItWorks } from '@/components/home/HowItWorks';
 import { ProductSection } from '@/components/home/ProductSection';
-import { PromoRow } from '@/components/home/PromoRow';
 import { categories, products, banners } from '@/lib/mock-data';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 
@@ -30,7 +29,11 @@ export default function Home() {
         href="/categorias/ofertas"
         layout="carousel"
       />
-      <PromoRow products={bestSellers} />
+      <ProductSection 
+        title="⭐ Mais Vendidos"
+        products={bestSellers}
+        href="/categorias/mais-vendidos"
+      />
       <ProductSection title="1️⃣ Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" layout="carousel" />
       <ProductSection title="2️⃣ Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" layout="carousel" />
       <ProductSection title="3️⃣ Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" layout="carousel" />
