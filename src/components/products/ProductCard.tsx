@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -25,24 +26,24 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
 
   const isSmall = cardSize === 'small';
   const titleClass = isSmall ? "text-xs" : "text-sm";
-  const priceClass = isSmall ? "text-base" : "text-lg";
-  const imageHeight = isSmall ? "h-24" : "h-32";
+  const priceClass = isSmall ? "text-sm" : "text-base";
+  const imageHeight = isSmall ? "h-24 sm:h-28" : "h-32 sm:h-40";
   const buttonSize = isSmall ? "sm" : "default";
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-3">
-        <div className="relative overflow-hidden rounded-2xl">
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
+      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-3 text-center">
+        <div className="relative overflow-hidden rounded-xl">
           {product.emPromocao && discount > 0 && (
             <Badge
               variant="destructive"
-              className="absolute left-2 top-2 z-10 rounded-full !text-xs !px-2 !py-0.5 !bg-destructive text-destructive-foreground"
+              className="absolute left-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs"
             >
               🔥 {discount}%
             </Badge>
           )}
           {product.estoque > 0 && product.estoque < product.estoqueMinimo && (
-             <Badge className="absolute right-2 top-2 z-10 rounded-full !text-xs !px-2 !py-0.5 !bg-yellow-500 text-black">
+             <Badge className="absolute right-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs !bg-yellow-500 text-black">
                 ⚠️ Poucos
              </Badge>
           )}
@@ -56,13 +57,13 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
           />
         </div>
 
-        <div className="flex flex-1 flex-col pt-3 text-left">
+        <div className="flex flex-1 flex-col pt-3">
           <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClass)}>
             {product.nome}
           </h3>
           
           <div className="mt-1 flex-grow">
-             {product.peso && <p className="text-xs text-muted-foreground">{product.peso}</p>}
+             {product.peso && <p className="text-xs text-muted-foreground/80 font-medium">{product.peso}</p>}
           </div>
 
           <div className="mt-2">
@@ -71,7 +72,7 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className={cn("font-headline font-bold text-primary", priceClass)}>
+            <span className={cn("font-bold text-primary", priceClass)}>
               {formatPrice(product.preco)}
             </span>
           </div>
@@ -81,13 +82,13 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
       <div className="px-3 pb-3">
           <Button
             size={buttonSize}
-            className="h-9 w-full font-bold bg-primary/90 hover:bg-primary text-primary-foreground rounded-xl"
+            className="h-9 w-full rounded-lg font-bold"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >
             {isOutOfStock ? 'Indisponível' : (
               <>
-                <Plus className="mr-2 h-4 w-4" /> Adicionar
+                <Plus className="h-4 w-4" /> Adicionar
               </>
             )}
           </Button>
