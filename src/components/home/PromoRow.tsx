@@ -24,7 +24,7 @@ export function PromoRow({ products }: { products: Product[] }) {
         </div>
       ))}
        <div className={cn("snap-start shrink-0 flex items-center justify-center", "w-48 md:w-56")}>
-            <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl">
+            <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl border-orange-600 text-orange-600 bg-orange-50 hover:bg-orange-100">
                 <Link href={'/categorias/mais-vendidos'}>
                     Ver todos
                     <ArrowRight className="h-6 w-6" />

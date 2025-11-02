@@ -15,7 +15,7 @@ type Props = {
 
 export function HorizontalRow({ title, children, ariaLabel, href, endCard, className }: Props) {
   return (
-    <section className={cn("py-4 md:py-6", className)}>
+    <section className={cn("py-4 md:py-6 shadow-soft rounded-3xl mb-6", className)}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-4">
             {title && (
@@ -47,7 +47,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard, class
           {href && (
             <div className={cn("snap-start shrink-0 flex items-center justify-center w-32 sm:w-36")}>
               {endCard ? endCard : (
-                <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl border-accent text-accent hover:bg-accent/10">
+                <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl border-orange-600 text-orange-600 bg-orange-50 hover:bg-orange-100">
                     <Link href={href}>
                         Ver todos
                         <ArrowRight className="h-5 w-5" />
@@ -61,7 +61,7 @@ export function HorizontalRow({ title, children, ariaLabel, href, endCard, class
       </div>
       {href && (
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:hidden">
-              <Button asChild size="lg" className="w-full bg-accent text-accent-foreground font-bold rounded-full shadow-lg">
+              <Button asChild size="lg" className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full shadow-lg">
                   <Link href={href}>
                       Ver todos
                       <ArrowRight className="h-4 w-4 ml-2" />
