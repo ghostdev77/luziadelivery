@@ -38,7 +38,7 @@ export default function ProductPage({ params }: ProductPageProps) {
 
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="container mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-primary">Home</Link>
             <ChevronRight className="h-4 w-4" />
@@ -51,45 +51,45 @@ export default function ProductPage({ params }: ProductPageProps) {
             <span className="font-semibold text-primary">{product.nome}</span>
         </div>
 
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:gap-12">
-        <div className="relative md:col-span-2">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="relative">
           <Image
             src={product.imagemURL}
             alt={product.nome}
-            width={600}
-            height={600}
+            width={400}
+            height={400}
             className="aspect-square w-full rounded-3xl border-2 border-gray-100 bg-white object-contain p-4 shadow-soft transition-shadow duration-300 hover:shadow-xl"
             priority
             data-ai-hint="product image"
           />
         </div>
-        <div className="flex flex-col md:col-span-3">
+        <div className="flex flex-col">
           {product.emPromocao && discount > 0 && (
             <Badge variant="destructive" className="w-fit">
               {discount}% OFF
             </Badge>
           )}
-          <h1 className="mt-2 font-headline text-3xl font-bold tracking-tight lg:text-4xl">
+          <h1 className="mt-2 font-headline text-2xl font-bold tracking-tight lg:text-3xl">
             {product.nome}
           </h1>
           
-          <div className="mt-4">
+          <div className="mt-3">
             {product.emPromocao && product.precoAntigo && (
-              <span className="mr-2 text-lg text-muted-foreground line-through">
+              <span className="mr-2 text-md text-muted-foreground line-through">
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className="font-headline text-4xl font-bold text-primary">
+            <span className="font-headline text-3xl font-bold text-primary">
               {formatPrice(product.preco)}
             </span>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+          <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />
             <span>4.8 (150 avaliações)</span>
           </div>
           
-          <Separator className="my-6"/>
+          <Separator className="my-5"/>
 
           {productVariants.length > 1 && (
             <ProductVariantSelector variants={productVariants} currentProductId={product.id} />
