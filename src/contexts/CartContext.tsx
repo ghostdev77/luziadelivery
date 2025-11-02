@@ -74,7 +74,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     toast({
       title: "✅ Adicionado ao carrinho",
       description: `${quantity}x ${product.nome}`,
-      duration: 1500,
+      duration: 1000,
     });
   };
 
