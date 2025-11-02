@@ -175,9 +175,9 @@ export const products: Product[] = [
     tags: ["doce", "leite", "sobremesa"],
     vezesVendido: 85
   },
-    {
+  {
     id: "prod_009",
-    nome: "Biscoito Wafer Bauducco",
+    nome: "Biscoito Wafer Bauducco Chocolate",
     descricao: "Biscoito wafer crocante com recheio sabor chocolate. Pacote com 140g.",
     categoria: "doces",
     preco: 3.29,
@@ -278,8 +278,147 @@ export const products: Product[] = [
     ordem: 13,
     tags: ["fruta", "banana", "prata", "hortifruti"],
     vezesVendido: 140
+  },
+  // Bebidas
+  {
+    id: "prod_014",
+    nome: "Água Mineral 500ml",
+    descricao: "Água mineral sem gás, fonte de hidratação.",
+    categoria: "bebidas",
+    preco: 2.50,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_014"), imagemThumb: getImageUrl("prod_014"),
+    estoque: 150, estoqueMinimo: 30, unidade: "unidade", peso: "500ml", marca: "Indaiá",
+    ativo: true, destaque: false, ordem: 14, tags: ["bebidas", "água"], vezesVendido: 200
+  },
+  {
+    id: "prod_015",
+    nome: "Cerveja Heineken 330ml",
+    descricao: "Cerveja premium lager, puro malte.",
+    categoria: "bebidas",
+    preco: 5.99,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_015"), imagemThumb: getImageUrl("prod_015"),
+    estoque: 70, estoqueMinimo: 20, unidade: "unidade", peso: "330ml", marca: "Heineken",
+    ativo: true, destaque: false, ordem: 15, tags: ["bebidas", "cerveja"], vezesVendido: 180
+  },
+  // Laticínios
+  {
+    id: "prod_016",
+    nome: "Queijo Mussarela 200g",
+    descricao: "Queijo mussarela fatiado, ideal para sanduíches e pizzas.",
+    categoria: "laticinios",
+    preco: 12.00,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_016"), imagemThumb: getImageUrl("prod_016"),
+    estoque: 40, estoqueMinimo: 10, unidade: "pacote", peso: "200g", marca: "Sadia",
+    ativo: true, destaque: false, ordem: 16, tags: ["laticinios", "frios", "queijo"], vezesVendido: 150
+  },
+  {
+    id: "prod_017",
+    nome: "Iogurte Natural 170g",
+    descricao: "Iogurte natural desnatado, sem adição de açúcar.",
+    categoria: "laticinios",
+    preco: 3.80,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_017"), imagemThumb: getImageUrl("prod_017"),
+    estoque: 60, estoqueMinimo: 15, unidade: "unidade", peso: "170g", marca: "Danone",
+    ativo: true, destaque: false, ordem: 17, tags: ["laticinios", "iogurte"], vezesVendido: 110
+  },
+  // Limpeza
+  {
+    id: "prod_018",
+    nome: "Detergente Ypê 500ml",
+    descricao: "Detergente líquido neutro, alto poder desengordurante.",
+    categoria: "limpeza",
+    preco: 2.99,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_018"), imagemThumb: getImageUrl("prod_018"),
+    estoque: 100, estoqueMinimo: 20, unidade: "unidade", peso: "500ml", marca: "Ypê",
+    ativo: true, destaque: false, ordem: 18, tags: ["limpeza", "detergente"], vezesVendido: 220
+  },
+  {
+    id: "prod_019",
+    nome: "Água Sanitária 1L",
+    descricao: "Água sanitária com cloro ativo, para limpeza e desinfecção.",
+    categoria: "limpeza",
+    preco: 4.20,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_019"), imagemThumb: getImageUrl("prod_019"),
+    estoque: 80, estoqueMinimo: 15, unidade: "unidade", peso: "1L", marca: "Qboa",
+    ativo: true, destaque: false, ordem: 19, tags: ["limpeza", "água sanitária"], vezesVendido: 140
+  },
+  // Padaria
+  {
+    id: "prod_020",
+    nome: "Pão de Forma Pullman 480g",
+    descricao: "Pão de forma tradicional, macio e saboroso.",
+    categoria: "padaria",
+    preco: 8.90,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_020"), imagemThumb: getImageUrl("prod_020"),
+    estoque: 40, estoqueMinimo: 10, unidade: "pacote", peso: "480g", marca: "Pullman",
+    ativo: true, destaque: false, ordem: 20, tags: ["padaria", "pão"], vezesVendido: 160
+  },
+  {
+    id: "prod_021",
+    nome: "Bolo de Chocolate 300g",
+    descricao: "Bolo de chocolate fofinho com cobertura.",
+    categoria: "padaria",
+    preco: 15.00,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_021"), imagemThumb: getImageUrl("prod_021"),
+    estoque: 20, estoqueMinimo: 5, unidade: "unidade", peso: "300g", marca: "Padaria Luzia",
+    ativo: true, destaque: false, ordem: 21, tags: ["padaria", "bolo"], vezesVendido: 80
+  },
+  // Hortifruti
+  {
+    id: "prod_022",
+    nome: "Tomate 1kg",
+    descricao: "Tomates frescos e maduros, perfeitos para saladas e molhos.",
+    categoria: "hortifruti",
+    preco: 8.50,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_014"), imagemThumb: getImageUrl("prod_014"),
+    estoque: 30, estoqueMinimo: 8, unidade: "kg", peso: "1kg", marca: "Hortifruti Luzia",
+    ativo: true, destaque: false, ordem: 22, tags: ["hortifruti", "tomate"], vezesVendido: 100
+  },
+  {
+    id: "prod_023",
+    nome: "Alface Crespa",
+    descricao: "Alface crespa fresca e crocante.",
+    categoria: "hortifruti",
+    preco: 3.50,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_015"), imagemThumb: getImageUrl("prod_015"),
+    estoque: 50, estoqueMinimo: 10, unidade: "unidade", marca: "Hortifruti Luzia",
+    ativo: true, destaque: false, ordem: 23, tags: ["hortifruti", "alface"], vezesVendido: 120
+  },
+  // Doces e Biscoitos
+  {
+    id: "prod_024",
+    nome: "Chocolate Lacta 90g",
+    descricao: "Barra de chocolate ao leite Lacta.",
+    categoria: "doces",
+    preco: 6.99,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_024"), imagemThumb: getImageUrl("prod_024"),
+    estoque: 100, estoqueMinimo: 20, unidade: "unidade", peso: "90g", marca: "Lacta",
+    ativo: true, destaque: false, ordem: 24, tags: ["doces", "chocolate"], vezesVendido: 280
+  },
+  {
+    id: "prod_025",
+    nome: "Biscoito Maizena 170g",
+    descricao: "Biscoito de maizena, ideal para acompanhar um café.",
+    categoria: "doces",
+    preco: 4.00,
+    precoAntigo: null, emPromocao: false,
+    imagemURL: getImageUrl("prod_025"), imagemThumb: getImageUrl("prod_025"),
+    estoque: 80, estoqueMinimo: 15, unidade: "pacote", peso: "170g", marca: "Piraquê",
+    ativo: true, destaque: false, ordem: 25, tags: ["doces", "biscoito"], vezesVendido: 190
   }
 ];
+
 
 export const categories: Category[] = [
   { id: "graos", nome: "Grãos e Cereais", icone: "🌾", cor: "#f5b841", ordem: 1, ativa: true, descricao: "Arroz, feijão, milho e mais" },

@@ -12,11 +12,12 @@ import { Badge } from "@/components/ui/badge";
 interface ProductCardProps {
   product: Product;
   className?: string;
+  imageClassName?: string;
   titleClassName?: string;
   priceClassName?: string;
 }
 
-export function ProductCard({ product, className, titleClassName, priceClassName }: ProductCardProps) {
+export function ProductCard({ product, className, imageClassName, titleClassName, priceClassName }: ProductCardProps) {
   const { addToCart } = useCart();
   const discount = product.emPromocao && product.precoAntigo
     ? Math.round(((product.precoAntigo - product.preco) / product.precoAntigo) * 100)
@@ -25,20 +26,20 @@ export function ProductCard({ product, className, titleClassName, priceClassName
   const isOutOfStock = product.estoque === 0;
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-col h-full">
-        <div className="relative overflow-hidden">
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm transition-all duration-300 hover:shadow-lg", className)}>
+      <Link href={`/produtos/${product.id}`} className="flex flex-col h-full p-2.5">
+        <div className="relative overflow-hidden rounded-lg">
           {product.emPromocao && discount > 0 && (
             <Badge
               variant="destructive"
-              className="absolute left-2 top-2 z-10 rounded-full !bg-destructive text-destructive-foreground"
+              className="absolute left-2 top-2 z-10 rounded-full !text-xs !px-2 !py-0.5 !bg-destructive text-destructive-foreground"
             >
-              🔥 {discount}% OFF
+              🔥 {discount}%
             </Badge>
           )}
           {product.estoque > 0 && product.estoque < product.estoqueMinimo && (
-             <Badge className="absolute right-2 top-2 z-10 rounded-full !bg-yellow-500 text-black">
-                ⚠️ Últimas unidades
+             <Badge className="absolute right-2 top-2 z-10 rounded-full !text-xs !px-2 !py-0.5 !bg-yellow-500 text-black">
+                ⚠️ Poucos
              </Badge>
           )}
           <Image
@@ -46,46 +47,43 @@ export function ProductCard({ product, className, titleClassName, priceClassName
             alt={product.nome}
             width={300}
             height={300}
-            className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageClassName ?? "h-48")}
             data-ai-hint="product image"
           />
         </div>
 
-        <div className="flex flex-1 flex-col p-4">
-          <h3 className={cn("font-headline text-lg font-semibold leading-tight tracking-tight", titleClassName)}>
+        <div className="flex flex-1 flex-col pt-3">
+          <h3 className={cn("font-headline font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-lg")}>
             {product.nome}
           </h3>
-          {product.peso && <p className="text-sm text-muted-foreground">{product.peso}</p>}
-
+          
           <div className="mt-2 flex-grow">
+             {product.peso && <p className="text-xs text-muted-foreground">{product.peso}</p>}
+          </div>
+
+          <div className="mt-2">
             {product.emPromocao && product.precoAntigo && (
-              <span className="mr-2 text-sm text-muted-foreground line-through">
+              <span className="mr-1.5 text-xs text-muted-foreground line-through">
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className={cn("font-headline text-2xl font-bold text-primary", priceClassName)}>
+            <span className={cn("font-headline font-bold text-primary", priceClassName ?? "text-2xl")}>
               {formatPrice(product.preco)}
             </span>
           </div>
 
-          <div className="mt-2 text-sm">
-             {isOutOfStock ? (
-                <span className="font-semibold text-destructive">❌ Fora de estoque</span>
-             ) : (
-                <span className="font-semibold text-green-600">✅ {product.estoque} disponíveis</span>
-             )}
-          </div>
         </div>
       </Link>
-      <div className="mt-auto p-4 pt-0">
+      <div className="mt-auto px-2.5 pb-2.5">
           <Button
-            className="h-12 w-full text-base font-semibold"
+            size={cn(titleClassName?.includes("text-sm") ? "sm" : "default")}
+            className="h-10 w-full text-sm font-semibold"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >
             {isOutOfStock ? 'Indisponível' : (
               <>
-                <Plus className="mr-2 h-5 w-5" /> Adicionar
+                <Plus className="mr-2 h-4 w-4" /> Adicionar
               </>
             )}
           </Button>
