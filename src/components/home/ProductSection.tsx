@@ -21,7 +21,7 @@ export function ProductSection({ title, products, href, cardSize = 'default' }: 
 
   const isSmall = cardSize === 'small';
 
-  const cardWrapperClass = isSmall ? "w-32" : "w-40 sm:w-44";
+  const cardWrapperClass = isSmall ? "w-36" : "w-40 sm:w-44";
 
   return (
     <HorizontalRow title={title} href={href} className="shadow-soft rounded-3xl mb-6">

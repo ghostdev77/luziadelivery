@@ -8,6 +8,7 @@ import type { Product } from "@/lib/types";
 import { formatPrice, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Plus } from "lucide-react";
 
 interface ProductCardProps {
   product: Product;
@@ -26,14 +27,12 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
   const isSmall = cardSize === 'small';
   const titleClass = isSmall ? "text-xs" : "text-sm";
   const priceClass = isSmall ? "text-sm" : "text-base";
-  const imageHeight = isSmall ? "h-24 sm:h-28" : "h-32 sm:h-40";
-  const buttonSize = isSmall ? "sm" : "default";
-  const buttonTextSize = isSmall ? "text-xs px-2" : "text-sm";
+  const imageHeight = isSmall ? "h-28" : "h-36 sm:h-40";
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-shadow duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-4 text-center">
-        <div className="relative overflow-hidden rounded-xl">
+    <div className={cn("group relative flex h-full flex-col overflow-visible rounded-lg bg-transparent text-card-foreground transition-shadow duration-300 ease-in-out", className)}>
+      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col text-left">
+        <div className="relative overflow-hidden rounded-xl border border-gray-100">
           {product.emPromocao && discount > 0 && (
             <Badge
               variant="destructive"
@@ -55,17 +54,28 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
             className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageHeight)}
             data-ai-hint="product image"
           />
+           <Button
+            size="icon"
+            variant="default"
+            className="absolute -bottom-4 right-3 h-9 w-9 rounded-full font-bold shadow-lg bg-primary text-primary-foreground hover:bg-primary/90"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              addToCart(product);
+            }}
+            disabled={isOutOfStock}
+            aria-label={`Adicionar ${product.nome} ao carrinho`}
+          >
+            {isOutOfStock ? <Plus/> : <Plus />}
+          </Button>
         </div>
 
-        <div className="flex flex-1 flex-col pt-3">
-          <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClass)}>
+        <div className="flex flex-1 flex-col pt-3 px-1">
+           {product.peso && <p className="text-xs text-muted-foreground/80 font-medium">{product.peso}</p>}
+          <h3 className={cn("font-semibold leading-tight tracking-tight mt-1 line-clamp-2", titleClass)}>
             {product.nome}
           </h3>
           
-          <div className="mt-1 flex-grow">
-             {product.peso && <p className="text-xs text-muted-foreground/80 font-medium">{product.peso}</p>}
-          </div>
-
           <div className="mt-2">
             {product.emPromocao && product.precoAntigo && (
               <span className="mr-1.5 text-xs text-muted-foreground line-through">
@@ -79,21 +89,6 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
 
         </div>
       </Link>
-      <div className="px-4 pb-4">
-          <Button
-            size={buttonSize}
-            variant="default"
-            className={cn("h-10 w-full rounded-xl font-bold bg-accent text-accent-foreground hover:bg-accent/90", buttonTextSize)}
-            onClick={() => addToCart(product)}
-            disabled={isOutOfStock}
-          >
-            {isOutOfStock ? 'Indisponível' : (
-              <>
-                + Adicionar 🛒
-              </>
-            )}
-          </Button>
-        </div>
     </div>
   );
 }
