@@ -33,12 +33,12 @@ export default function Home() {
         products={bestSellers}
         href="/categorias/mais-vendidos"
       />
-      <ProductSection title="1️⃣ Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" />
-      <ProductSection title="2️⃣ Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
-      <ProductSection title="3️⃣ Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
-      <ProductSection title="4️⃣ Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
-      <ProductSection title="5️⃣ Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
-      <ProductSection title="6️⃣ Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" />
+      <ProductSection title="Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" />
+      <ProductSection title="Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
+      <ProductSection title="Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
+      <ProductSection title="Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
+      <ProductSection title="Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
+      <ProductSection title="Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <HowItWorks />
       </div>

@@ -12,12 +12,10 @@ import { Badge } from "@/components/ui/badge";
 interface ProductCardProps {
   product: Product;
   className?: string;
-  imageClassName?: string;
-  titleClassName?: string;
-  priceClassName?: string;
+  cardSize?: 'default' | 'small';
 }
 
-export function ProductCard({ product, className, imageClassName, titleClassName, priceClassName }: ProductCardProps) {
+export function ProductCard({ product, className, cardSize = 'default' }: ProductCardProps) {
   const { addToCart } = useCart();
   const discount = product.emPromocao && product.precoAntigo
     ? Math.round(((product.precoAntigo - product.preco) / product.precoAntigo) * 100)
@@ -25,9 +23,15 @@ export function ProductCard({ product, className, imageClassName, titleClassName
 
   const isOutOfStock = product.estoque === 0;
 
+  const isSmall = cardSize === 'small';
+  const titleClass = isSmall ? "text-xs" : "text-sm";
+  const priceClass = isSmall ? "text-base" : "text-lg";
+  const imageHeight = isSmall ? "h-24" : "h-32";
+  const buttonSize = isSmall ? "sm" : "default";
+
   return (
     <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-col h-full p-3">
+      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-3">
         <div className="relative overflow-hidden rounded-2xl">
           {product.emPromocao && discount > 0 && (
             <Badge
@@ -45,15 +49,15 @@ export function ProductCard({ product, className, imageClassName, titleClassName
           <Image
             src={product.imagemThumb}
             alt={product.nome}
-            width={300}
-            height={300}
-            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageClassName ?? "h-32")}
+            width={200}
+            height={200}
+            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageHeight)}
             data-ai-hint="product image"
           />
         </div>
 
-        <div className="flex flex-1 flex-col pt-3 text-center">
-          <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-sm")}>
+        <div className="flex flex-1 flex-col pt-3 text-left">
+          <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClass)}>
             {product.nome}
           </h3>
           
@@ -67,17 +71,17 @@ export function ProductCard({ product, className, imageClassName, titleClassName
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className={cn("font-headline font-bold text-primary", priceClassName ?? "text-xl")}>
+            <span className={cn("font-headline font-bold text-primary", priceClass)}>
               {formatPrice(product.preco)}
             </span>
           </div>
 
         </div>
       </Link>
-      <div className="mt-auto px-3 pb-3">
+      <div className="px-3 pb-3">
           <Button
-            size="sm"
-            className="h-9 w-full font-bold bg-primary/90 hover:bg-primary text-primary-foreground"
+            size={buttonSize}
+            className="h-9 w-full font-bold bg-primary/90 hover:bg-primary text-primary-foreground rounded-xl"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >
