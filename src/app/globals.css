@@ -16,7 +16,7 @@
     --secondary-foreground: 220 48% 20%;
     --muted: 220 13% 91%;
     --muted-foreground: 217 38% 47%;
-    --accent: 16 100% 63%; /* Warm Orange */
+    --accent: 14 100% 58%; /* Warm Orange #FF7043 */
     --accent-foreground: 0 0% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
@@ -45,7 +45,7 @@
     --secondary-foreground: 0 0% 98%;
     --muted: 220 48% 12%;
     --muted-foreground: 217 38% 60%;
-    --accent: 16 100% 63%; /* Warm Orange */
+    --accent: 14 100% 58%; /* Warm Orange #FF7043 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 63% 51%;
     --destructive-foreground: 0 0% 98%;
