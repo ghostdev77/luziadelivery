@@ -30,53 +30,57 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
   const imageHeight = isSmall ? "h-28" : "h-36 sm:h-40";
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-visible rounded-lg bg-transparent text-card-foreground transition-shadow duration-300 ease-in-out", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col text-left">
-        <div className="relative overflow-hidden rounded-xl border border-gray-100">
-          {product.emPromocao && discount > 0 && (
-            <Badge
-              variant="destructive"
-              className="absolute left-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs"
-            >
-              🔥 {discount}%
-            </Badge>
-          )}
-          {product.estoque > 0 && product.estoque < product.estoqueMinimo && (
-             <Badge className="absolute right-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs !bg-yellow-500 text-black">
-                ⚠️ Poucos
-             </Badge>
-          )}
-          <Image
-            src={product.imagemThumb}
-            alt={product.nome}
-            width={200}
-            height={200}
-            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageHeight)}
-            data-ai-hint="product image"
-          />
-           <Button
+    <div className={cn("group relative flex h-full flex-col overflow-visible rounded-lg bg-transparent text-card-foreground", className)}>
+      <div className="relative">
+        <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col text-left">
+            <div className={cn("relative w-full overflow-hidden rounded-xl", imageHeight)}>
+            {product.emPromocao && discount > 0 && (
+                <Badge
+                variant="destructive"
+                className="absolute left-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs"
+                >
+                🔥 {discount}%
+                </Badge>
+            )}
+            {product.estoque > 0 && product.estoque < product.estoqueMinimo && (
+                <Badge className="absolute right-1.5 top-1.5 z-10 !px-2 !py-0.5 !text-xs !bg-yellow-500 text-black">
+                    ⚠️ Poucos
+                </Badge>
+            )}
+            <Image
+                src={product.imagemThumb}
+                alt={product.nome}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 640px) 30vw, (max-width: 768px) 20vw, 15vw"
+                data-ai-hint="product image"
+            />
+            </div>
+        </Link>
+        <Button
             size="icon"
             variant="default"
             className="absolute -bottom-4 right-3 h-9 w-9 rounded-full font-bold shadow-lg bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              addToCart(product);
+                e.preventDefault();
+                e.stopPropagation();
+                addToCart(product);
             }}
             disabled={isOutOfStock}
             aria-label={`Adicionar ${product.nome} ao carrinho`}
-          >
+        >
             {isOutOfStock ? <Plus/> : <Plus />}
-          </Button>
-        </div>
+        </Button>
+      </div>
 
+      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col text-left">
         <div className="flex flex-1 flex-col pt-3 px-1">
            {product.peso && <p className="text-xs text-muted-foreground/80 font-medium">{product.peso}</p>}
           <h3 className={cn("font-semibold leading-tight tracking-tight mt-1 line-clamp-2", titleClass)}>
             {product.nome}
           </h3>
           
-          <div className="mt-2">
+          <div className="mt-2 flex-grow">
             {product.emPromocao && product.precoAntigo && (
               <span className="mr-1.5 text-xs text-muted-foreground line-through">
                 {formatPrice(product.precoAntigo)}
