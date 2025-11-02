@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "banner-1",
+      "description": "Weekly promotion banner",
+      "imageUrl": "https://images.unsplash.com/photo-1761207850834-69151e9bc810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdXBlcm1hcmtldCUyMHByb21vdGlvbnxlbnwwfHx8fDE3NjIwNDIwODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "supermarket promotion"
+    },
+    {
+      "id": "banner-2",
+      "description": "Fresh fruits and vegetables banner",
+      "imageUrl": "https://images.unsplash.com/photo-1489450278009-822e9be04dff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVzaCUyMHByb2R1Y2V8ZW58MHx8fHwxNzYyMDE1MTAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh produce"
+    },
+    {
+      "id": "banner-3",
+      "description": "Butchery section banner",
+      "imageUrl": "https://images.unsplash.com/photo-1589372545389-bb4d9d138bdb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidXRjaGVyJTIwc2hvcHxlbnwwfHx8fDE3NjIwMzk5NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "butcher shop"
+    },
+    {
+      "id": "prod_001",
+      "description": "Tio João Rice 5kg",
+      "imageUrl": "https://images.unsplash.com/photo-1733414717515-d997dafb7341?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaWNlJTIwcGFja2FnZXxlbnwwfHx8fDE3NjIwNDIwODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice package"
+    },
+    {
+      "id": "prod_002",
+      "description": "Camil Beans 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1548777384-87d81d8ada40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiZWFucyUyMHBhY2thZ2V8ZW58MHx8fHwxNzYyMDQyMDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beans package"
+    },
+    {
+      "id": "prod_003",
+      "description": "Soya Oil 900ml",
+      "imageUrl": "https://images.unsplash.com/photo-1654245495489-6616a6ca252e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb3liZWFuJTIwb2lsfGVufDB8fHx8MTc2MjA0MjA4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soybean oil"
+    },
+    {
+      "id": "prod_004",
+      "description": "Italac Milk 1L",
+      "imageUrl": "https://images.unsplash.com/photo-1574343193689-93e01f51291e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc2MTk1ODY1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk carton"
+    },
+    {
+      "id": "prod_005",
+      "description": "Coca-Cola 2L",
+      "imageUrl": "https://images.unsplash.com/photo-1705821153413-6fe8a97985c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzb2RhJTIwYm90dGxlfGVufDB8fHx8MTc2MjAwMTYzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda bottle"
+    },
+    {
+      "id": "prod_006",
+      "description": "Rib-eye steak 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1704081628926-d64845e7ca93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyYXclMjBzdGVha3xlbnwwfHx8fDE3NjE5MjY5NTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "raw steak"
+    },
+    {
+      "id": "prod_007",
+      "description": "Chicken breast 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1642102904019-2eb4c4d2b492?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyYXclMjBjaGlja2VufGVufDB8fHx8MTc2MTk1ODY1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "raw chicken"
+    },
+    {
+      "id": "prod_008",
+      "description": "Doce de Leite 400g",
+      "imageUrl": "https://images.unsplash.com/photo-1631936157536-7acedb410dde?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXJhbWVsJTIwc3ByZWFkfGVufDB8fHx8MTc2MjA0MjA4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "caramel spread"
+    },
+    {
+      "id": "prod_009",
+      "description": "Bauducco Wafers",
+      "imageUrl": "https://images.unsplash.com/photo-1639583673289-106863a41da0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3YWZlciUyMGNvb2tpZXN8ZW58MHx8fHwxNzYyMDQyMDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wafer cookies"
+    },
+    {
+      "id": "prod_010",
+      "description": "French Bread unit",
+      "imageUrl": "https://images.unsplash.com/photo-1608100742430-b8c4b9bf1276?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVuY2glMjBicmVhZHxlbnwwfHx8fDE3NjIwMjk4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "french bread"
+    },
+    {
+      "id": "prod_011",
+      "description": "Omo Laundry Detergent 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1625479761497-540dcd8bd5fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGF1bmRyeSUyMGRldGVyZ2VudHxlbnwwfHx8fDE3NjIwMTE3NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laundry detergent"
+    },
+    {
+      "id": "prod_012",
+      "description": "Apples 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1680868164438-c4e31c0ceb2e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZWQlMjBhcHBsZXN8ZW58MHx8fHwxNzYyMDQyMDgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red apples"
+    },
+    {
+      "id": "prod_013",
+      "description": "Bananas 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1668548205409-244bd9250b78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidW5jaCUyMGJhbmFuYXN8ZW58MHx8fHwxNzYxOTE5MTM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bunch bananas"
+    },
+    {
+      "id": "prod_014",
+      "description": "Tomatoes 1kg",
+      "imageUrl": "https://images.unsplash.com/photo-1683009118720-8424c9dd58e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVzaCUyMHRvbWF0b2VzfGVufDB8fHx8MTc2MTk1ODY1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fresh tomatoes"
+    },
+    {
+      "id": "prod_015",
+      "description": "Lettuce unit",
+      "imageUrl": "https://images.unsplash.com/photo-1645211908740-f434d8f79210?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxoZWFkJTIwbGV0dHVjZXxlbnwwfHx8fDE3NjIwNDIwODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "head lettuce"
+    }
+  ]
 }
