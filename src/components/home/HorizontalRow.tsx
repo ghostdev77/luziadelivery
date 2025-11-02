@@ -20,10 +20,10 @@ export function HorizontalRow({ title, children, ariaLabel }: Props) {
       <div
         role="region"
         aria-label={ariaLabel ?? title ?? "Scroll list"}
-        className="pl-4 sm:pl-6 lg:pl-8"
+        className="overflow-x-hidden"
       >
         <div
-          className="inline-flex space-x-4 overflow-x-auto no-scrollbar snap-x snap-mandatory touch-pan-x scroll-smooth"
+          className="inline-flex space-x-4 overflow-x-auto no-scrollbar snap-x snap-mandatory touch-pan-x scroll-smooth pl-4 sm:pl-6 lg:pl-8"
           style={{ WebkitOverflowScrolling: "touch" }}
         >
           {children}
