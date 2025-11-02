@@ -3,7 +3,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import type { Product } from "@/lib/types";
 import { formatPrice, cn } from "@/lib/utils";
@@ -32,7 +31,7 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
 
   return (
     <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
-      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-3 text-center">
+      <Link href={`/produtos/${product.id}`} className="flex flex-1 flex-col p-4 text-center">
         <div className="relative overflow-hidden rounded-xl">
           {product.emPromocao && discount > 0 && (
             <Badge
@@ -79,16 +78,16 @@ export function ProductCard({ product, className, cardSize = 'default' }: Produc
 
         </div>
       </Link>
-      <div className="px-3 pb-3">
+      <div className="px-4 pb-4">
           <Button
             size={buttonSize}
-            className="h-9 w-full rounded-lg font-bold"
+            className="h-10 w-full rounded-xl font-bold"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >
             {isOutOfStock ? 'Indisponível' : (
               <>
-                <Plus className="h-4 w-4" /> Adicionar
+                + Adicionar 🛒
               </>
             )}
           </Button>

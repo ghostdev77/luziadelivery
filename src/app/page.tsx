@@ -24,7 +24,7 @@ export default function Home() {
     { id: "sucos", nome: "Sucos", icone: "🧃", link: "/categorias/bebidas?filter=suco" },
     { id: "vinhos", nome: "Vinhos", icone: "🍷", link: "/categorias/bebidas?filter=vinho" },
     { id: "destilados", nome: "Destilados", icone: "🥃", link: "/categorias/bebidas?filter=destilado" },
-    { id: "energeticos", nome: "Energéticos", icone: "⚡", link: "/categorias/bebidas?filter=energetico" },
+    { id: "energeticos", nome: "Energéticos", icone: "⚡️", link: "/categorias/bebidas?filter=energetico" },
   ];
 
 
@@ -42,12 +42,13 @@ export default function Home() {
         products={bestSellers}
         href="/categorias/mais-vendidos"
       />
-      <ProductSection title="Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
-      <ProductSection title="Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
-      <ProductSection title="Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
-      <ProductSection title="Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
-      <ProductSection title="Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" />
-      <CategoryCardRow title="Navegue em Bebidas" categories={beverageSubCategories} href="/categorias/bebidas"/>
+      <ProductSection title="🥬 Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" />
+      <ProductSection title="🍖 Carnes e Aves" products={products.filter(p => p.categoria === 'carnes').slice(0, 10)} href="/categorias/carnes" cardSize="small" />
+      <ProductSection title="🧀 Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" />
+      <ProductSection title="🍞 Padaria" products={padaria} href="/categorias/padaria" cardSize="small" />
+      <ProductSection title="🧹 Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" />
+      <ProductSection title="🍫 Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" />
+      <CategoryCardRow title="🥤 Bebidas" categories={beverageSubCategories} href="/categorias/bebidas"/>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <HowItWorks />

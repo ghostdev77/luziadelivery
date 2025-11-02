@@ -13,7 +13,7 @@ const steps = [
     },
     {
         step: "3️⃣",
-        title: "Finalize no WhatsApp",
+        title: "Finalize no WhatsApp 💬",
         description: "Seu pedido é enviado e você finaliza a compra com um atendente."
     }
 ]
@@ -22,7 +22,7 @@ export function HowItWorks() {
   return (
     <section className="py-12 md:py-16">
       <h2 className="mb-8 text-center font-headline text-3xl font-bold tracking-tight">
-        💬 Como Funciona
+        Como Funciona
       </h2>
       <div className="grid gap-6 md:grid-cols-3">
         {steps.map((step, index) => (

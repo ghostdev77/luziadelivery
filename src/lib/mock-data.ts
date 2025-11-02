@@ -634,16 +634,16 @@ export const products: Product[] = [
 
 
 export const categories: Category[] = [
-  { id: "graos", nome: "Grãos e Cereais", icone: "🌾", cor: "#f5b841", ordem: 1, ativa: true, descricao: "Arroz, feijão, milho e mais" },
-  { id: "carnes", nome: "Carnes e Aves", icone: "🥩", cor: "#e63946", ordem: 2, ativa: true, descricao: "Carnes bovinas, suínas e de aves" },
-  { id: "laticinios", nome: "Laticínios e Frios", icone: "🥛", cor: "#4a6fa5", ordem: 3, ativa: true, descricao: "Leite, queijos, iogurtes e presuntos" },
+  { id: "hortifruti", nome: "Hortifruti", icone: "🥬", cor: "#28a745", ordem: 1, ativa: true, descricao: "Frutas, verduras e legumes frescos" },
+  { id: "carnes", nome: "Carnes e Aves", icone: "🍖", cor: "#e63946", ordem: 2, ativa: true, descricao: "Carnes bovinas, suínas e de aves" },
+  { id: "laticinios", nome: "Laticínios e Frios", icone: "🧀", cor: "#4a6fa5", ordem: 3, ativa: true, descricao: "Leite, queijos, iogurtes e presuntos" },
   { id: "padaria", nome: "Padaria", icone: "🍞", cor: "#d4a373", ordem: 4, ativa: true, descricao: "Pães frescos, bolos e salgados" },
-  { id: "hortifruti", nome: "Hortifruti", icone: "🍅", cor: "#28a745", ordem: 5, ativa: true, descricao: "Frutas, verduras e legumes frescos" },
-  { id: "bebidas", nome: "Bebidas", icone: "🥤", cor: "#00b4d8", ordem: 6, ativa: true, descricao: "Refrigerantes, sucos, águas e cervejas" },
-  { id: "doces", nome: "Doces e Biscoitos", icone: "🍫", cor: "#e5989b", ordem: 7, ativa: true, descricao: "Chocolates, balas, biscoitos e sobremesas" },
-  { id: "limpeza", nome: "Limpeza", icone: "🧹", cor: "#ff9800", ordem: 8, ativa: true, descricao: "Produtos para limpeza da casa e roupas" },
-  { id: "higiene", nome: "Higiene Pessoal", icone: "🧼", cor: "#90e0ef", ordem: 9, ativa: true, descricao: "Sabonetes, shampoos e cuidados pessoais" },
-  { id: "mercearia", nome: "Mercearia", icone: "🥫", cor: "#6c757d", ordem: 10, ativa: true, descricao: "Óleos, enlatados, temperos e mais" },
+  { id: "graos", nome: "Grãos e Cereais", icone: "🌾", cor: "#f5b841", ordem: 5, ativa: true, descricao: "Arroz, feijão, milho e mais" },
+  { id: "limpeza", nome: "Limpeza", icone: "🧹", cor: "#ff9800", ordem: 6, ativa: true, descricao: "Produtos para limpeza da casa e roupas" },
+  { id: "higiene", nome: "Higiene Pessoal", icone: "🧼", cor: "#90e0ef", ordem: 7, ativa: true, descricao: "Sabonetes, shampoos e cuidados pessoais" },
+  { id: "doces", nome: "Doces e Biscoitos", icone: "🍫", cor: "#e5989b", ordem: 8, ativa: true, descricao: "Chocolates, balas, biscoitos e sobremesas" },
+  { id: "mercearia", nome: "Mercearia", icone: "🥫", cor: "#6c757d", ordem: 9, ativa: true, descricao: "Óleos, enlatados, temperos e mais" },
+  { id: "bebidas", nome: "Bebidas", icone: "🥤", cor: "#00b4d8", ordem: 10, ativa: true, descricao: "Refrigerantes, sucos, águas e cervejas" },
 ];
 
 export const banners: Banner[] = [

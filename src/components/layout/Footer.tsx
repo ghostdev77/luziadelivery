@@ -4,33 +4,8 @@ import { siteConfig } from "@/lib/mock-data";
 
 export function Footer() {
   const socialLinks = [
-    { name: "WhatsApp", href: `https://wa.me/${siteConfig.whatsappNumero}` },
-    { name: "Instagram", href: "#" },
-  ];
-
-  const footerSections = [
-    {
-      title: "ℹ️ Sobre Nós",
-      links: [
-        { name: "Quem somos", href: "#" },
-        { name: "Como funciona", href: "#" },
-        { name: "Termos de uso", href: "#" },
-      ],
-    },
-    {
-      title: "💳 Pagamento",
-      links: [
-        { name: "PIX", href: "#" },
-        { name: "Cartão de Crédito/Débito", href: "#" },
-      ],
-    },
-    {
-      title: "🚚 Entrega",
-      links: [
-        { name: `Taxa fixa: R$${siteConfig.taxaEntrega.toFixed(2).replace('.', ',')}`, href: "#" },
-        { name: "Receba em casa", href: "#" },
-      ],
-    },
+    { name: "💬 WhatsApp", href: `https://wa.me/${siteConfig.whatsappNumero}` },
+    { name: "📸 Instagram", href: "#" },
   ];
 
   return (
@@ -52,14 +27,13 @@ export function Footer() {
                   className="text-muted-foreground transition hover:text-primary"
                 >
                   <span className="sr-only">{link.name}</span>
-                  {/* You can add icons here */}
                   {link.name}
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:col-span-2">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-2">
             <div className="space-y-4">
               <h3 className="font-headline text-sm font-semibold text-foreground">
                 📱 Contato
@@ -89,22 +63,14 @@ export function Footer() {
                   <li>Domingo: Fechado</li>
               </ul>
             </div>
-            {footerSections.map((section) => (
-              <div key={section.title} className="space-y-4">
-                <h3 className="font-headline text-sm font-semibold text-foreground">
-                  {section.title}
-                </h3>
-                <ul className="space-y-2 text-sm">
-                  {section.links.map((link) => (
-                    <li key={link.name}>
-                      <Link href={link.href} className="text-muted-foreground transition hover:text-primary">
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <div className="space-y-4">
+              <h3 className="font-headline text-sm font-semibold text-foreground">
+                💳 Pagamento
+              </h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>PIX ⚡ | Cartão 💳 | Dinheiro 💵</li>
+              </ul>
+            </div>
           </div>
         </div>
 

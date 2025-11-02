@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { QuantitySelector } from '@/components/products/QuantitySelector';
 import type { Product } from '@/lib/types';
 import { formatPrice } from '@/lib/utils';
-import { ShoppingCart } from 'lucide-react';
 
 export function AddToCart({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -26,7 +25,7 @@ export function AddToCart({ product }: { product: Product }) {
       />
       <Button
         size="lg"
-        className="h-14 w-full flex-1 rounded-full bg-gradient-to-r from-primary to-blue-400 text-lg font-bold text-white shadow-lg transition-transform duration-200 ease-in-out hover:scale-105 active:scale-100"
+        className="h-14 w-full flex-1 rounded-full text-lg font-bold shadow-lg transition-transform duration-200 ease-in-out hover:scale-105 active:scale-100"
         onClick={handleAddToCart}
         disabled={isOutOfStock}
       >
@@ -34,8 +33,7 @@ export function AddToCart({ product }: { product: Product }) {
           "Indisponível"
         ) : (
           <>
-            <ShoppingCart className="mr-2 h-5 w-5" />
-            Adicionar {formatPrice(product.preco * quantity)}
+            + Adicionar 🛒 {formatPrice(product.preco * quantity)}
           </>
         )}
       </Button>
