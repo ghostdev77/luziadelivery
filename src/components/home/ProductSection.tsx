@@ -18,10 +18,10 @@ export function ProductSection({ title, products, href, cardSize = 'default' }: 
 
   const isSmall = cardSize === 'small';
 
-  const cardWrapperClass = isSmall ? "w-36" : "w-48 md:w-56";
+  const cardWrapperClass = isSmall ? "w-32" : "w-44 md:w-48";
   const cardTitleClass = isSmall ? "text-xs" : "text-sm";
-  const cardPriceClass = isSmall ? "text-lg" : "text-xl";
-  const cardImageHeight = isSmall ? "h-28" : "h-40";
+  const cardPriceClass = isSmall ? "text-base" : "text-lg";
+  const cardImageHeight = isSmall ? "h-24" : "h-36";
 
   return (
     <HorizontalRow title={title}>
