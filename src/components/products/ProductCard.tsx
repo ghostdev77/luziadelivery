@@ -26,9 +26,9 @@ export function ProductCard({ product, className, imageClassName, titleClassName
   const isOutOfStock = product.estoque === 0;
 
   return (
-    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-sm transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
+    <div className={cn("group relative flex h-full flex-col overflow-hidden rounded-3xl bg-card text-card-foreground shadow-soft transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1", className)}>
       <Link href={`/produtos/${product.id}`} className="flex flex-col h-full p-3">
-        <div className="relative overflow-hidden rounded-xl">
+        <div className="relative overflow-hidden rounded-2xl">
           {product.emPromocao && discount > 0 && (
             <Badge
               variant="destructive"
@@ -47,17 +47,17 @@ export function ProductCard({ product, className, imageClassName, titleClassName
             alt={product.nome}
             width={300}
             height={300}
-            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageClassName ?? "h-48")}
+            className={cn("w-full object-cover transition-transform duration-300 group-hover:scale-105", imageClassName ?? "h-32")}
             data-ai-hint="product image"
           />
         </div>
 
-        <div className="flex flex-1 flex-col pt-4">
-          <h3 className={cn("font-headline font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-base")}>
+        <div className="flex flex-1 flex-col pt-3">
+          <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-sm")}>
             {product.nome}
           </h3>
           
-          <div className="mt-2 flex-grow">
+          <div className="mt-1 flex-grow">
              {product.peso && <p className="text-xs text-muted-foreground">{product.peso}</p>}
           </div>
 
@@ -67,7 +67,7 @@ export function ProductCard({ product, className, imageClassName, titleClassName
                 {formatPrice(product.precoAntigo)}
               </span>
             )}
-            <span className={cn("font-headline font-bold text-primary", priceClassName ?? "text-2xl")}>
+            <span className={cn("font-headline font-bold text-primary", priceClassName ?? "text-xl")}>
               {formatPrice(product.preco)}
             </span>
           </div>
@@ -76,8 +76,8 @@ export function ProductCard({ product, className, imageClassName, titleClassName
       </Link>
       <div className="mt-auto px-3 pb-3">
           <Button
-            size={cn(titleClassName?.includes("text-sm") ? "sm" : "default")}
-            className="h-10 w-full text-sm font-bold"
+            size="sm"
+            className="h-9 w-full font-bold bg-primary/90 hover:bg-primary text-primary-foreground"
             onClick={() => addToCart(product)}
             disabled={isOutOfStock}
           >

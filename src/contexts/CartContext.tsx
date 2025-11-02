@@ -45,6 +45,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
         title: "Produto indisponível",
         description: `${product.nome} está fora de estoque.`,
         variant: "destructive",
+        duration: 2000,
       });
       return;
     }
@@ -58,6 +59,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
             title: "Estoque insuficiente",
             description: `Temos apenas ${product.estoque} unidades de ${product.nome}.`,
             variant: "destructive",
+            duration: 3000,
           });
           return prevItems;
         }
@@ -70,8 +72,9 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       return [...prevItems, { ...product, quantity }];
     });
     toast({
-      title: "Produto adicionado! 🛒",
-      description: `${product.nome} foi adicionado ao seu carrinho.`,
+      title: "✅ Adicionado ao carrinho",
+      description: `${quantity}x ${product.nome}`,
+      duration: 1500,
     });
   };
 
@@ -83,6 +86,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       title: "Produto removido",
       description: "O item foi removido do seu carrinho.",
       variant: "destructive",
+      duration: 2000,
     });
   };
 
@@ -100,6 +104,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
           title: "Estoque insuficiente",
           description: `Temos apenas ${itemToUpdate.estoque} unidades de ${itemToUpdate.nome}.`,
           variant: "destructive",
+          duration: 3000,
         });
         return prevItems;
       }
