@@ -21,7 +21,7 @@ export default function Home() {
 
 
   return (
-    <div className="flex flex-col space-y-4">
+    <div className="flex flex-col">
       <HeroCarousel banners={banners} />
       <CategoryRow categories={categories} />
       <ProductSection
@@ -31,12 +31,12 @@ export default function Home() {
         layout="carousel"
       />
       <PromoRow products={bestSellers} />
-      <ProductSection title="1️⃣ Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" layout="grid" />
-      <ProductSection title="2️⃣ Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" layout="grid" />
-      <ProductSection title="3️⃣ Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" layout="grid" />
-      <ProductSection title="4️⃣ Padaria" products={padaria} href="/categorias/padaria" cardSize="small" layout="grid" />
-      <ProductSection title="5️⃣ Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" layout="grid" />
-      <ProductSection title="6️⃣ Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" layout="grid" />
+      <ProductSection title="1️⃣ Bebidas" products={bebidas} href="/categorias/bebidas" cardSize="small" layout="carousel" />
+      <ProductSection title="2️⃣ Laticínios e Frios" products={laticinios} href="/categorias/laticinios" cardSize="small" layout="carousel" />
+      <ProductSection title="3️⃣ Limpeza" products={limpeza} href="/categorias/limpeza" cardSize="small" layout="carousel" />
+      <ProductSection title="4️⃣ Padaria" products={padaria} href="/categorias/padaria" cardSize="small" layout="carousel" />
+      <ProductSection title="5️⃣ Hortifruti" products={hortifruti} href="/categorias/hortifruti" cardSize="small" layout="carousel" />
+      <ProductSection title="6️⃣ Doces e Biscoitos" products={doces} href="/categorias/doces" cardSize="small" layout="carousel" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <HowItWorks />
       </div>

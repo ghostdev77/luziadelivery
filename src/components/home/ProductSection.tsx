@@ -20,7 +20,7 @@ export function ProductSection({ title, products, href, cardSize = 'default', la
 
   const isSmall = cardSize === 'small';
 
-  const cardWrapperClass = isSmall ? "w-32" : "w-48 md:w-56";
+  const cardWrapperClass = isSmall ? "w-36" : "w-48 md:w-56";
   const cardTitleClass = isSmall ? "text-xs" : "text-sm";
   const cardPriceClass = isSmall ? "text-base" : "text-lg";
   const cardImageHeight = isSmall ? "h-24" : "h-32";
