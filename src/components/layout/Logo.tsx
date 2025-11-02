@@ -9,7 +9,8 @@ export function Logo({ isWhite = false, className }: { isWhite?: boolean, classN
         alt="Luzia Delivery Logo"
         width={140}
         height={40}
-        className="object-contain"
+        className="object-contain h-10"
+        style={{ width: "auto" }}
         priority
       />
     </div>
