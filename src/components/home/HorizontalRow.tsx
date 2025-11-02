@@ -1,30 +1,32 @@
 import React from "react";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 type Props = {
   title?: string;
   children: React.ReactNode;
   ariaLabel?: string;
   href?: string;
+  endCard?: React.ReactNode;
 };
 
-export function HorizontalRow({ title, children, ariaLabel, href }: Props) {
+export function HorizontalRow({ title, children, ariaLabel, href, endCard }: Props) {
   return (
-    <section className="py-6 md:py-8">
+    <section className="py-4 md:py-6">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-4">
             {title && (
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight">
+                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-center sm:text-left flex-1 sm:flex-none">
                     {title}
                 </h2>
             )}
             {href && (
-                <Button variant="ghost" asChild className="hidden md:inline-flex text-sm">
+                <Button variant="ghost" asChild className="hidden md:inline-flex text-sm font-medium text-primary hover:text-primary/80">
                     <Link href={href}>
                         Ver todos
-                        <ArrowRight className="h-4 w-4 ml-2" />
+                        <ChevronRight className="h-4 w-4 ml-1" />
                     </Link>
                 </Button>
             )}
@@ -41,12 +43,24 @@ export function HorizontalRow({ title, children, ariaLabel, href }: Props) {
           className="inline-flex space-x-3 sm:space-x-4 snap-x snap-mandatory"
         >
           {children}
+          {href && (
+            <div className={cn("snap-start shrink-0 flex items-center justify-center w-32 sm:w-36")}>
+              {endCard ? endCard : (
+                <Button variant="outline" asChild className="h-full w-full flex-col gap-2 rounded-2xl">
+                    <Link href={href}>
+                        Ver todos
+                        <ArrowRight className="h-5 w-5" />
+                    </Link>
+                </Button>
+              )}
+            </div>
+          )}
           <div className="shrink-0 w-1 h-1 pr-4 sm:pr-6 lg:pr-8"></div>
         </div>
       </div>
       {href && (
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 mt-4 md:hidden">
-              <Button variant="outline" asChild className="w-full">
+              <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                   <Link href={href}>
                       Ver todos
                       <ArrowRight className="h-4 w-4 ml-2" />
