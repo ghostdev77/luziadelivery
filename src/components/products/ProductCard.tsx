@@ -52,7 +52,7 @@ export function ProductCard({ product, className, imageClassName, titleClassName
           />
         </div>
 
-        <div className="flex flex-1 flex-col pt-3">
+        <div className="flex flex-1 flex-col pt-3 text-center">
           <h3 className={cn("font-semibold leading-tight tracking-tight line-clamp-2", titleClassName ?? "text-sm")}>
             {product.nome}
           </h3>
