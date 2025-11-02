@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Category } from "@/lib/types";
@@ -37,7 +38,7 @@ export function CategoryRow({ categories }: CategoryRowProps) {
           <CategoryCard
             category={c}
             className="w-[88px] h-[88px] sm:w-24 sm:h-24"
-            labelClassName="text-xs"
+            labelClassName="text-[11px] sm:text-xs"
           />
         </div>
       ))}
